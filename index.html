@@ -26,7 +26,7 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 .mut{color:var(--mut);font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</style><script>{const lab=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};let t;addEventListener('DOMContentLoaded',()=>{lab();new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches('table,tr,td')||n.querySelector&&n.querySelector('table'))))){clearTimeout(t);t=setTimeout(lab,50)}}).observe(document.body,{childList:true,subtree:true})})}</script>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -36,7 +36,8 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <div class="app"><aside id="side"><div class="brand"><a href="#plan">Curso ETA</a><span>De cero a holding · 269&nbsp;h</span></div>
 <div class="prog"><div class="bar"><i id="hbar"></i></div><p><b id="hpct">0&nbsp;%</b> completado · <span id="hmods">0/22</span> módulos</p></div>
 <label class="theme">Tema <select id="theme"><option value="">Automático</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
-<nav id="nav" aria-label="Índice del curso"><a href="#plan" class="home">Cómo funciona</a><details class="blk" data-b="A"><summary><span>A · Finanzas</span><small class="bp" id="bpA"></small></summary><a href="#m1"><span class="n">1</span>Contabilidad</a><a href="#m2"><span class="n">2</span>Análisis financiero</a><a href="#m3"><span class="n">3</span>Finanzas corporativas</a></details><details class="blk" data-b="B"><summary><span>B · ETA y búsqueda</span><small class="bp" id="bpB"></small></summary><a href="#m4"><span class="n">4</span>El modelo ETA</a><a href="#m5"><span class="n">5</span>Levantar capital</a><a href="#m6"><span class="n">6</span>Tesis y originación</a></details><details class="blk" data-b="C"><summary><span>C · La compra</span><small class="bp" id="bpC"></small></summary><a href="#m7"><span class="n">7</span>Evaluar una pyme</a><a href="#m8"><span class="n">8</span>Valorar</a><a href="#m9"><span class="n">9</span>Modelo LBO</a><a href="#m10"><span class="n">10</span>Estructura y financiación</a><a href="#m11"><span class="n">11</span>Due diligence</a><a href="#m12"><span class="n">12</span>LOI y negociación</a></details><details class="blk" data-b="D"><summary><span>D · Dirigir</span><small class="bp" id="bpD"></small></summary><a href="#m13"><span class="n">13</span>Primeros 100&nbsp;días</a><a href="#m14"><span class="n">14</span>Operar y crear valor</a><a href="#m15"><span class="n">15</span>Personas</a><a href="#m16"><span class="n">16</span>Comercial y mercado</a><a href="#m17"><span class="n">17</span>Tecnología e IA</a></details><details class="blk" data-b="E"><summary><span>E · Holding y España</span><small class="bp" id="bpE"></small></summary><a href="#m18"><span class="n">18</span>Holding</a><a href="#m19"><span class="n">19</span>Integración de compras</a><a href="#m20"><span class="n">20</span>Fiscalidad y derecho</a><a href="#m21"><span class="n">21</span>Financiación bancaria</a><a href="#m22"><span class="n">22</span>Ejecución y gobierno</a></details><p class="gh">Práctica</p><a href="#dataroom">Data room</a><a href="#crisis">Simulaciones de crisis</a><a href="#proyecto">Proyecto integrador</a><a href="#plantillas">Plantillas</a><p class="gh">Evaluación</p><a href="#examen">Examen y certificado</a><a href="#competencias">Certificado de competencias</a><a href="#fuentes">Fuentes</a></nav></aside><div class="content">
+<nav id="nav" aria-label="Índice del curso"><a href="#plan" class="home">Cómo funciona</a><details class="blk" data-b="A"><summary><span>A · Finanzas</span><small class="bp" id="bpA"></small></summary><a href="#m1"><span class="n">1</span>Contabilidad</a><a href="#m2"><span class="n">2</span>Análisis financiero</a><a href="#m3"><span class="n">3</span>Finanzas corporativas</a></details><details class="blk" data-b="B"><summary><span>B · ETA y búsqueda</span><small class="bp" id="bpB"></small></summary><a href="#m4"><span class="n">4</span>El modelo ETA</a><a href="#m5"><span class="n">5</span>Levantar capital</a><a href="#m6"><span class="n">6</span>Tesis y originación</a></details><details class="blk" data-b="C"><summary><span>C · La compra</span><small class="bp" id="bpC"></small></summary><a href="#m7"><span class="n">7</span>Evaluar una pyme</a><a href="#m8"><span class="n">8</span>Valorar</a><a href="#m9"><span class="n">9</span>Modelo LBO</a><a href="#m10"><span class="n">10</span>Estructura y financiación</a><a href="#m11"><span class="n">11</span>Due diligence</a><a href="#m12"><span class="n">12</span>LOI y negociación</a></details><details class="blk" data-b="D"><summary><span>D · Dirigir</span><small class="bp" id="bpD"></small></summary><a href="#m13"><span class="n">13</span>Primeros 100&nbsp;días</a><a href="#m14"><span class="n">14</span>Operar y crear valor</a><a href="#m15"><span class="n">15</span>Personas</a><a href="#m16"><span class="n">16</span>Comercial y mercado</a><a href="#m17"><span class="n">17</span>Tecnología e IA</a></details><details class="blk" data-b="E"><summary><span>E · Holding y España</span><small class="bp" id="bpE"></small></summary><a href="#m18"><span class="n">18</span>Holding</a><a href="#m19"><span class="n">19</span>Integración de compras</a><a href="#m20"><span class="n">20</span>Fiscalidad y derecho</a><a href="#m21"><span class="n">21</span>Financiación bancaria</a><a href="#m22"><span class="n">22</span>Ejecución y gobierno</a></details><p class="gh">Práctica</p><a href="#dataroom">Data room</a><a href="#crisis">Simulaciones de crisis</a><a href="#proyecto">Proyecto integrador</a><a href="#plantillas">Plantillas</a><p class="gh">Evaluación</p><a href="#examen">Examen y certificado</a><a href="#competencias">Certificado de competencias</a><a href="#fuentes">Fuentes</a></nav>
+<div class="bk"><p class="gh">Tu progreso</p><p class="bkt">Se guarda solo en este navegador. Exporta una copia para no perderlo o para pasarlo a otro dispositivo.</p><div><button type="button" class="alt" id="eta-exp">Exportar</button><button type="button" class="alt" id="eta-imp">Importar</button><button type="button" class="alt" id="eta-rst">Reiniciar</button></div><input type="file" id="eta-file" accept=".json,application/json" hidden><p class="bkt" id="eta-msg" role="status"></p></div></aside><div class="content">
 
 
 <style>
@@ -105,7 +106,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 </style>
 <main>
 
-<!-- MÓDULO 1 -->
 <section class="band mod view" id="m1"><div class="wrap">
 <div class="mh"><h2>1. Contabilidad: el idioma de las empresas</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar sabrás leer el balance, la cuenta de pérdidas y ganancias y el estado de flujos de efectivo de una pyme española, y explicar cómo se conectan.</p>
@@ -200,14 +200,13 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <p>Y un <b>cierre mensual</b>: en los primeros 10&nbsp;días de cada mes, PyG, balance, caja y comparación con el presupuesto. Si una empresa no cierra cada mes, el comprador no sabe cómo va hasta meses después.</p>
 <h3>Señales de fraude o manipulación</h3>
 <ul><li>Proveedores o clientes nuevos con nombres parecidos a los de empleados.</li><li>Pagos redondos frecuentes sin factura clara.</li><li>Facturas emitidas a final de año que se anulan en enero.</li><li>Un solo empleado que factura, cobra y concilia (sin separación de funciones).</li></ul>
-<h3>Para ver y practicar</h3><ul class="lk"><li><a href="https://www.youtube.com/playlist?list=PLUkh9m2BorqmKaLrNBjKtFDhpdFdi8f7C">Damodaran, curso de contabilidad en YouTube</a> · Vídeo. Mira las sesiones del balance, la cuenta de resultados y el estado de flujos.</li><li><a href="http://people.stern.nyu.edu/adamodar/New_Home_Page/AccPrimer/accstate.htm">Damodaran, introducción a los estados financieros</a> · Texto corto. Repaso de los tres estados.</li><li><a href="https://www.khanacademy.org/economics-finance-domain/core-finance/accounting-and-financial-stateme">Khan Academy, Accounting and financial statements</a> · Vídeos cortos con ejemplos. Ideal para la primera semana.</li></ul>
+<h3>Para ver y practicar</h3><ul class="lk"><li><a href="https://www.youtube.com/playlist?list=PLUkh9m2BorqmKaLrNBjKtFDhpdFdi8f7C">Damodaran, curso de contabilidad en YouTube</a> · Vídeo. Mira las sesiones del balance, la cuenta de resultados y el estado de flujos.</li><li><a href="https://pages.stern.nyu.edu/adamodar/New_Home_Page/AccPrimer/accstate.htm">Damodaran, introducción a los estados financieros</a> · Texto corto. Repaso de los tres estados.</li><li><a href="https://www.khanacademy.org/economics-finance-domain/core-finance/accounting-and-financial-stateme">Khan Academy, Accounting and financial statements</a> · Vídeos cortos con ejemplos. Ideal para la primera semana.</li></ul>
 </div>
 <div class="hrs"><span><b>4&nbsp;h</b>lección y ejercicios guiados</span><span><b>1,5&nbsp;h</b>ejercicios</span><span><b>1,5&nbsp;h</b>caso evaluado y test</span><span><b>3&nbsp;h</b>entregable con datos reales</span></div>
 <div class="case" data-m="1"></div>
 <div class="quiz" data-m="1"></div>
 </div></section>
 
-<!-- MÓDULO 2 -->
 <section class="band mod view" id="m2"><div class="wrap">
 <div class="mh"><h2>2. Análisis financiero: juzgar un negocio por sus números</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar sabrás calcular los ratios que mira un comprador y decir en cinco minutos si una empresa es sana, frágil o sospechosa.</p>
@@ -287,7 +286,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <div class="quiz" data-m="2"></div>
 </div></section>
 
-<!-- MÓDULO 3 -->
 <section class="band mod view" id="m3"><div class="wrap">
 <div class="mh"><h2>3. Finanzas corporativas: el coste del dinero</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar sabrás calcular VAN y TIR, explicar el WACC y por qué la deuda multiplica tanto las ganancias como las pérdidas del accionista.</p>
@@ -357,14 +355,13 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <h3>Cuándo vale la fórmula de crecimiento perpetuo</h3>
 <p>Valor = flujo del año siguiente / (r − g) solo tiene sentido si: la tasa de descuento es mayor que el crecimiento (si g se acerca a r, el valor se dispara); el crecimiento es sostenible para siempre (no más que el crecimiento nominal a largo plazo de la economía, en torno al 2–4&nbsp;%); y la reinversión es coherente con el ROIC (reinversión = g / ROIC: crecer sin reinvertir es imposible). Además, si el valor terminal pesa más del 70–80&nbsp;% del total, tu valoración depende casi entera de un supuesto: muéstralo.</p>
 <div class="box"><h4>Ejercicio integrado de valoración</h4><p>Pyme con FCFF del año próximo de 400&nbsp;k€, crecimiento perpetuo del 2&nbsp;% y un WACC estimado del 13&nbsp;% (pyme pequeña, con primas de tamaño);  EBITDA de 700&nbsp;k€ y múltiplos de transacciones de 4,5–5,5x. Deuda financiera 1,2&nbsp;M€; caja 0,5&nbsp;M€ de la que 0,2&nbsp;M€ es caja mínima; deuda asimilada 0,1&nbsp;M€; circulante 0,05&nbsp;M€ por debajo del normal. Calcula el EV por DCF y por múltiplos, el rango, el equity value en el punto medio y el precio máximo. Solución: DCF 400 / (0,13 − 0,02) = 3,64&nbsp;M€ (con WACC del 15&nbsp;%, 3,08&nbsp;M€: la sensibilidad es enorme); múltiplos 3,15–3,85&nbsp;M€; rango razonable 3,1–3,6&nbsp;M€; en 3,3&nbsp;M€ de EV, equity = 3,3 − 1,2 + 0,3 − 0,1 − 0,05 = 2,25&nbsp;M€. El precio máximo es el menor entre este rango y el que da a tu capital su TIR objetivo en el modelo de flujos del capital (módulo 9).</p></div>
-<h3>Para ver y practicar</h3><ul class="lk"><li><a href="https://www.youtube.com/playlist?list=PLUkh9m2BorqnDenjSLZ2DHIXrdxoN4Bn_">Damodaran, Corporate Finance Online</a> · Vídeo. Unas 36 sesiones cortas; mira las de valor temporal, riesgo y tasa de descuento.</li><li><a href="http://people.stern.nyu.edu/adamodar/New_Home_Page/PVPrimer/pvprimer.htm">Damodaran, introducción al valor actual</a> · Texto con ejercicios de VAN.</li></ul>
+<h3>Para ver y practicar</h3><ul class="lk"><li><a href="https://www.youtube.com/playlist?list=PLUkh9m2BorqnDenjSLZ2DHIXrdxoN4Bn_">Damodaran, Corporate Finance Online</a> · Vídeo. Unas 36 sesiones cortas; mira las de valor temporal, riesgo y tasa de descuento.</li><li><a href="https://pages.stern.nyu.edu/adamodar/New_Home_Page/PVPrimer/pvprimer.htm">Damodaran, introducción al valor actual</a> · Texto con ejercicios de VAN.</li></ul>
 </div>
 <div class="hrs"><span><b>4&nbsp;h</b>lección y ejercicios guiados</span><span><b>1,5&nbsp;h</b>ejercicios</span><span><b>1,5&nbsp;h</b>caso evaluado y test</span><span><b>3&nbsp;h</b>entregable con datos reales</span></div>
 <div class="case" data-m="3"></div>
 <div class="quiz" data-m="3"></div>
 </div></section>
 
-<!-- MÓDULO 4 -->
 <section class="band mod view" id="m4"><div class="wrap">
 <div class="mh"><h2>4. El modelo ETA y sus variantes</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar sabrás explicar cómo funciona un search fund, qué datos de rendimiento tiene y qué variante te conviene en cada etapa.</p>
@@ -431,7 +428,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <div class="quiz" data-m="4"></div>
 </div></section>
 
-<!-- MÓDULO 5 -->
 <section class="band mod view" id="m5"><div class="wrap">
 <div class="mh"><h2>5. Levantar capital: inversores, PPM y consejo</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar sabrás preparar una ronda de búsqueda, qué buscan los inversores y cómo gobernar la relación con ellos.</p>
@@ -482,7 +478,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <div class="quiz" data-m="5"></div>
 </div></section>
 
-<!-- MÓDULO 6 -->
 <section class="band mod view" id="m6"><div class="wrap">
 <div class="mh"><h2>6. Tesis y originación: encontrar la empresa</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar tendrás una tesis escrita y un sistema que genera conversaciones con dueños cada semana.</p>
@@ -552,7 +547,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <div class="quiz" data-m="6"></div>
 </div></section>
 
-<!-- MÓDULO 7 -->
 <section class="band mod view" id="m7"><div class="wrap">
 <div class="mh"><h2>7. Evaluar una pyme: SDE, EBITDA ajustado y QoE</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar sabrás calcular cuánto gana de verdad una empresa y si ese beneficio seguirá con otro dueño.</p>
@@ -587,14 +581,13 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <p>Es la falacia de la planificación: las previsiones hechas desde dentro son casi siempre optimistas. El antídoto es la visión externa: antes de mirar el plan del vendedor, pregunta cómo les fue a empresas parecidas (la clase de referencia). Si las reformistas de tu zona crecen un 3&nbsp;% al año, un plan del 15&nbsp;% necesita pruebas extraordinarias.</p>
 <h3>Lo que ves es todo lo que hay</h3>
 <p>Formamos una historia coherente con la poca información que tenemos y la creemos completa. En una evaluación: escribe qué información te falta antes de concluir.</p>
-<div class="box"><h4>Ejercicio (40 min)</h4><p>Ventas crecen 5&nbsp;%, clientes 30&nbsp;%, existencias 25&nbsp;%, coste de ventas 4&nbsp;%. Beneficio +20&nbsp;%, caja de explotación −10&nbsp;%. Escribe 4 preguntas para el vendedor. Pista: facturación anticipada, plazos de cobro, stock obsoleto y por qué la caja no acompaña al beneficio.</p></div><h3>Para ver y practicar</h3><ul class="lk"><li><a href="https://corporatefinanceinstitute.com/resources/valuation/quality-of-earnings-report/">CFI, qué es un informe de QoE</a> · Artículo con ejemplo de informe.</li><li><a href="https://morganandwestfield.com/knowledge/quality-of-earnings-in-ma/">Morgan &amp; Westfield, guía de quality of earnings</a> · Guía larga: qué revisa un QoE y cómo se usa en la negociación.</li><li><a href="https://ProjectionHub.Com/post/quality-of-earnings-report-ultimate-guide-for-smbs">ProjectionHub, QoE para compradores de pymes</a> · Visión de un prestamista bancario.</li></ul>
+<div class="box"><h4>Ejercicio (40 min)</h4><p>Ventas crecen 5&nbsp;%, clientes 30&nbsp;%, existencias 25&nbsp;%, coste de ventas 4&nbsp;%. Beneficio +20&nbsp;%, caja de explotación −10&nbsp;%. Escribe 4 preguntas para el vendedor. Pista: facturación anticipada, plazos de cobro, stock obsoleto y por qué la caja no acompaña al beneficio.</p></div><h3>Para ver y practicar</h3><ul class="lk"><li><a href="https://corporatefinanceinstitute.com/resources/valuation/quality-of-earnings-report/">CFI, qué es un informe de QoE</a> · Artículo con ejemplo de informe.</li><li><a href="https://morganandwestfield.com/knowledge/quality-of-earnings-in-ma/">Morgan &amp; Westfield, guía de quality of earnings</a> · Guía larga: qué revisa un QoE y cómo se usa en la negociación.</li><li><a href="https://projectionhub.com/post/quality-of-earnings-report-ultimate-guide-for-smbs">ProjectionHub, QoE para compradores de pymes</a> · Visión de un prestamista bancario.</li></ul>
 </div>
 <div class="hrs"><span><b>4&nbsp;h</b>lección y ejercicios guiados</span><span><b>1,5&nbsp;h</b>ejercicios</span><span><b>1,5&nbsp;h</b>caso evaluado y test</span><span><b>3&nbsp;h</b>entregable con datos reales</span></div>
 <div class="case" data-m="7"></div>
 <div class="quiz" data-m="7"></div>
 </div></section>
 
-<!-- MÓDULO 8 -->
 <section class="band mod view" id="m8"><div class="wrap">
 <div class="mh"><h2>8. Valorar una pyme</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar sabrás poner un rango de precio defendible y explicar qué lo sube y qué lo baja.</p>
@@ -641,7 +634,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <div class="quiz" data-m="8"></div>
 </div></section>
 
-<!-- MÓDULO 9 -->
 <section class="band mod view" id="m9"><div class="wrap">
 <div class="mh"><h2>9. El modelo LBO</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar construirás desde cero un LBO con fuentes y usos, deuda, cobertura y retornos, y sabrás si una compra aguanta un mal año.</p>
@@ -700,7 +692,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <div class="quiz" data-m="9"></div>
 </div></section>
 
-<!-- MÓDULO 10 -->
 <section class="band mod view" id="m10"><div class="wrap">
 <div class="mh"><h2>10. Estructura y financiación del deal</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar sabrás combinar deuda, capital y pagos al vendedor para cerrar la diferencia de precio y alinear incentivos.</p>
@@ -748,7 +739,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <div class="quiz" data-m="10"></div>
 </div></section>
 
-<!-- MÓDULO 11 -->
 <section class="band mod view" id="m11"><div class="wrap">
 <div class="mh"><h2>11. Due diligence</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar sabrás organizar una due diligence completa, priorizar y convertir cada hallazgo en precio, garantía o salida.</p>
@@ -793,7 +783,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <div class="quiz" data-m="11"></div>
 </div></section>
 
-<!-- MÓDULO 12 -->
 <section class="band mod view" id="m12"><div class="wrap">
 <div class="mh"><h2>12. LOI, negociación y contrato de compraventa</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar sabrás redactar una LOI, negociar con un fundador y entender las cláusulas que deciden quién paga si algo sale mal.</p>
@@ -835,7 +824,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <div class="quiz" data-m="12"></div>
 </div></section>
 
-<!-- MÓDULO 13 -->
 <section class="band mod view" id="m13"><div class="wrap">
 <div class="mh"><h2>13. Transición y primeros 100&nbsp;días</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar tendrás un plan para no romper nada al llegar y ganarte al equipo, a los clientes y a los proveedores.</p>
@@ -872,7 +860,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <div class="quiz" data-m="13"></div>
 </div></section>
 
-<!-- MÓDULO 14 -->
 <section class="band mod view" id="m14"><div class="wrap">
 <div class="mh"><h2>14. Operar y crear valor</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar sabrás qué palancas mueven el EBITDA de una pyme y cómo dirigirla con un sistema, no a base de esfuerzo.</p>
@@ -1033,7 +1020,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 </div></section>
 
 
-<!-- MÓDULO 15 -->
 <section class="band mod view" id="m18"><div class="wrap">
 <div class="mh"><h2>18. Holding y asignación de capital</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar entenderás cómo se construye un grupo que compra y conserva pymes, y cómo decide un CEO dónde poner cada euro.</p>
@@ -1108,7 +1094,6 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 </div></section>
 
 
-<!-- MÓDULO 16 -->
 <section class="band mod view" id="m20"><div class="wrap">
 <div class="mh"><h2>20. Fiscalidad y derecho español de la compra y del holding</h2><span class="tag">10&nbsp;h</span></div>
 <p>Al acabar sabrás elegir la estructura de compra y del grupo, y calcular cuánto dinero queda de verdad en el bolsillo del comprador y del vendedor en cada opción.</p>
@@ -1156,7 +1141,7 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <div class="box"><h4>Ejercicio (40 min)</h4><p>Diseña la estructura de un grupo con un holding y tres filiales (dos compradas con NewCo y fusión apalancada, una sin deuda). Dibuja el organigrama societario, indica qué régimen fiscal aplica a cada flujo (dividendos, intereses, servicios de gestión) y calcula el impuesto si cada filial reparte 300.000&nbsp;€ al holding con exención del art. 21.</p></div>
 <h3>Con más precisión: lo que suele salir mal</h3>
 <h4>Tipos de Sociedades y reglas transitorias</h4>
-<ul><li>El tipo depende de la cifra de negocios del ejercicio anterior, no del actual.</li><li>Si la sociedad forma parte de un grupo, se mira la cifra de negocios del conjunto del grupo.</li><li>Las sociedades patrimoniales (las que no hacen actividad económica, como un holding que solo tiene participaciones sin gestionar) no aplican los tipos reducidos.</li><li>Los tipos reducidos de 2025–2029 son transitorios: revisa el que corresponda a cada ejercicio.</li></ul>
+<ul><li>El tipo depende de la cifra de negocios del ejercicio anterior, no del actual.</li><li>Si la sociedad forma parte de un grupo, se mira la cifra de negocios del conjunto del grupo.</li><li>Las sociedades patrimoniales (las que no hacen actividad económica, como un holding que solo tiene participaciones sin gestionar) no aplican los tipos reducidos.</li><li>Los tipos reducidos de 2025–2029 son transitorios: revisa el que corresponda a cada ejercicio.</li><li><b>Reserva de capitalización</b> (art. 25 LIS, desde 2025): reduce la base imponible un 20&nbsp;% del aumento de fondos propios si lo dejas como reserva indisponible. Sube al 23&nbsp;%, 26,5&nbsp;% o 30&nbsp;% si la plantilla media crece un 2–5&nbsp;%, 5–10&nbsp;% o más del 10&nbsp;%. La reducción tiene un tope del 20&nbsp;% de la base (25&nbsp;% si la cifra de negocios es inferior a 1&nbsp;M€), y el aumento de fondos propios y de plantilla debe mantenerse 3&nbsp;años. En una empresa comprada que reinvierte beneficios es un ahorro fácil de olvidar.</li></ul>
 <h4>Exención del artículo 21: requisitos y límites</h4>
 <ul><li>Participación de al menos el 5&nbsp;% mantenida durante un año (puede completarse después del cobro del dividendo).</li><li>Exención del 95&nbsp;%: el 5&nbsp;% restante se considera gastos de gestión y tributa.</li><li>Si la filial es extranjera, debe haber tributado a un tipo nominal de al menos el 10&nbsp;% en un impuesto análogo.</li><li>Hay reglas especiales si la filial es a su vez una sociedad patrimonial o si se han dotado deterioros fiscalmente deducibles de la participación.</li></ul>
 <h4>Consolidación fiscal y pérdidas anteriores</h4>
@@ -1595,6 +1580,8 @@ body.menu #side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
 .topbar button{min-height:40px;padding:0 14px;background:var(--soft);color:var(--ink);border:0}
 .topbar .tb{font-weight:700;color:var(--ink);text-decoration:none}.topbar #tpct{margin-left:auto;font-size:14px;color:var(--mut)}
 .band{padding-top:28px}}
+.bk{padding:8px 10px 0;margin-top:14px;border-top:1px solid var(--line)}.bk .gh{margin:10px 0 4px!important}.bkt{font-size:12.5px;color:var(--mut);margin:0 0 8px;line-height:1.45}.bk div{display:flex;gap:6px;flex-wrap:wrap}.bk button{min-height:34px;padding:0 10px;font-size:13px;font-weight:500}
+.wc{font-size:13px;color:var(--mut);text-align:right;margin-top:4px}.wc.y{color:var(--ac);font-weight:600}
 .skip{position:absolute;left:8px;top:-60px;z-index:50;background:var(--ac);color:#fff;padding:10px 14px;border-radius:8px}.skip:focus{top:8px}
 .theme{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px 8px;font-size:13px;color:var(--mut)}.theme select{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .blk summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mut);margin:14px 0 2px;padding:6px 10px;border-radius:6px}.blk summary::-webkit-details-marker{display:none}
@@ -1837,8 +1824,8 @@ C[9].q.push(['d','¿Qué haces con este deal?',['Comprar: la empresa es buena','
 C[10].q.push(['d','¿Qué estructura eliges?',['A','B, porque da más TIR'],0,'B supera el 70 % y pierde la deducibilidad de parte de los intereses, además de más riesgo.']);
 C[11].q.push(['d','¿Qué haces con el cliente del 30 % sin contrato?',['Nada','Condicionar el cierre a un contrato o ligar parte del precio a que siga (earnout)','Bajar el precio un 30 %'],1,'Es un riesgo estructural: se resuelve con estructura.']);
 FINAL.q.push(['d','Tus inversores exigen un 25 %. ¿Qué recomiendas?',['Comprar tal cual','Renegociar precio o estructura (más aplazado o earnout) antes de comprar','Retirarte sin negociar'],1,'Con una TIR del 18 % el deal no cumple, pero la empresa es sana y el DSCR aguanta: merece renegociar.']);
-function renderCase(el,c,id,onDone){el.innerHTML=`<h3>Caso evaluado: ${esc(c.t)}</h3><p class="src">${esc(c.s)}</p>${c.d}${c.q.map((q,i)=>q[0]==='t'?`<div style="padding:8px 0"><label for="${id}-${i}"><b>Por escrito:</b> ${esc(q[1])}</label><textarea id="${id}-${i}" rows="7" style="font:inherit;font-size:16px;width:100%;margin-top:6px;padding:8px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)"></textarea></div><div class="fb" id="${id}-f${i}" hidden></div>`:q[0]==='d'?`<div class="row"><label for="${id}-${i}"><b>Decisión:</b> ${esc(q[1])}</label><select id="${id}-${i}" style="font:inherit;font-size:16px;min-height:44px;width:100%"><option value="">Elige…</option>${q[2].map((o,j)=>`<option value="${j}">${esc(o)}</option>`).join('')}</select></div><div class="fb" id="${id}-f${i}" hidden></div>`:`<div class="row"><label for="${id}-${i}">${esc(q[0])}</label><input id="${id}-${i}" inputmode="decimal" autocomplete="off"></div><div class="fb" id="${id}-f${i}" hidden></div>`).join('')}<p class="mut">Escribe números sin puntos de miles; usa coma o punto para decimales y signo menos si es negativo. Una mala decisión suspende el caso aunque las cifras estén bien.</p><button type="button" id="${id}-go">Corregir caso</button><span class="res" id="${id}-res"></span>`;
-document.getElementById(id+'-go').addEventListener('click',()=>{let ok=0,dec=true;c.q.forEach((q,i)=>{const e=document.getElementById(`${id}-${i}`),f=document.getElementById(`${id}-f${i}`);let y,sol;if(q[0]==='t'){const tx=e.value.toLowerCase(),w=tx.trim().split(/\s+/).filter(Boolean).length,miss=(q[4]||[]).filter(g=>!new RegExp(g[1]).test(tx)).map(g=>g[0]);y=w>=q[2]&&miss.length===0;if(!y)dec=false;sol=`${w} palabras. `+(miss.length?'No tratas: '+miss.join(', ')+'. ':'')+q[3]}else if(q[0]==='d'){y=e.value!==''&&+e.value===q[3];if(!y)dec=false;sol=q[4]}else{const v=parseFloat(e.value.replace(/\s|€|%|x/gi,'').replace(',','.'));y=!isNaN(v)&&Math.abs(v-q[1])<=q[2]+1e-9;sol=q[3]}if(y)ok++;f.hidden=false;f.className='fb '+(y?'y':'n');f.textContent=(y?'Correcto. ':'No. ')+(y||showSol(id)?sol:'Revisa; la explicación aparece tras dos intentos.')});tries[id]=(tries[id]||0)+1;onDone(ok,c.q.length,dec)})}
+function renderCase(el,c,id,onDone){el.innerHTML=`<h3>Caso evaluado: ${esc(c.t)}</h3><p class="src">${esc(c.s)}</p>${c.d}${c.q.map((q,i)=>q[0]==='t'?`<div style="padding:8px 0"><label for="${id}-${i}"><b>Por escrito:</b> ${esc(q[1])}</label><textarea id="${id}-${i}" data-min="${q[2]}" rows="7" style="font:inherit;font-size:16px;width:100%;margin-top:6px;padding:8px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)"></textarea></div><div class="fb" id="${id}-f${i}" hidden></div>`:q[0]==='d'?`<div class="row"><label for="${id}-${i}"><b>Decisión:</b> ${esc(q[1])}</label><select id="${id}-${i}" style="font:inherit;font-size:16px;min-height:44px;width:100%"><option value="">Elige…</option>${q[2].map((o,j)=>`<option value="${j}">${esc(o)}</option>`).join('')}</select></div><div class="fb" id="${id}-f${i}" hidden></div>`:`<div class="row"><label for="${id}-${i}">${esc(q[0])}</label><input id="${id}-${i}" inputmode="decimal" autocomplete="off"></div><div class="fb" id="${id}-f${i}" hidden></div>`).join('')}<p class="mut">Escribe números sin puntos de miles; usa coma o punto para decimales y signo menos si es negativo. Una mala decisión suspende el caso aunque las cifras estén bien.</p><button type="button" id="${id}-go">Corregir caso</button><span class="res" id="${id}-res"></span>`;
+document.getElementById(id+'-go').addEventListener('click',()=>{let ok=0,dec=true;c.q.forEach((q,i)=>{const e=document.getElementById(`${id}-${i}`),f=document.getElementById(`${id}-f${i}`);let y,sol;if(q[0]==='t'){const tx=e.value.toLowerCase(),w=tx.trim().split(/\s+/).filter(Boolean).length,miss=(q[4]||[]).filter(g=>!new RegExp(g[1]).test(tx)).map(g=>g[0]);y=w>=q[2]&&miss.length===0;if(!y)dec=false;sol=`${w} palabras. `+(miss.length?'No tratas: '+miss.join(', ')+'. ':'')+q[3]}else if(q[0]==='d'){y=e.value!==''&&+e.value===q[3];if(!y)dec=false;sol=q[4]}else{const v=parseFloat(e.value.replace(/\s|€|%|x/gi,'').replace(',','.'));y=!isNaN(v)&&Math.abs(v-q[1])<=q[2]+1e-9;sol=q[3]}if(y)ok++;f.hidden=false;f.className='fb '+(y?'y':'n');f.textContent=(y?'Correcto. ':'No. ')+(y||showSol(id)?sol:'Revisa; la explicación aparece a partir del segundo intento.')});tries[id]=(tries[id]||0)+1;onDone(ok,c.q.length,dec)})}
 const tries={};function showSol(id){return (tries[id]||0)>=1}
 const K='etaCurso1';let S={quiz:{},cases:{},exam:null,name:''};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
@@ -1855,7 +1842,7 @@ const L=document.getElementById('lock'),b=document.getElementById('start');const
 document.getElementById('certzone').hidden=!S.exam}
 function render(el,qs,id,onDone){el.innerHTML=qs.map((q,i)=>`<fieldset><legend>${i+1}. ${esc(q[0])}</legend>${q[1].map((o,j)=>`<label><input type="radio" name="${id}-${i}" value="${j}">${esc(o)}</label>`).join('')}<div class="fb" id="${id}-fb${i}" hidden></div></fieldset>`).join('')+`<button type="button" id="${id}-go">Corregir</button><span class="res" id="${id}-res"></span>`;
 document.getElementById(id+'-go').addEventListener('click',()=>{let ok=0;qs.forEach((q,i)=>{const c=el.querySelector(`input[name="${id}-${i}"]:checked`),f=document.getElementById(`${id}-fb${i}`),y=c&&+c.value===q[2];if(y)ok++;f.hidden=false;f.className='fb '+(y?'y':'n');f.textContent=(y?'Correcto. ':'Incorrecto. Respuesta: '+q[1][q[2]]+'. ')+q[3]});onDone(ok)})}
-document.querySelectorAll('.quiz[data-m]').forEach(el=>{const m=el.dataset.m;el.insertAdjacentHTML('beforebegin','');const h=document.createElement('h3');h.textContent=`Test del módulo ${m} · aprueba con 5 de 6`;const box=document.createElement('div');el.append(h,box);
+document.querySelectorAll('.quiz[data-m]').forEach(el=>{const m=el.dataset.m;const h=document.createElement('h3');h.textContent=`Test del módulo ${m} · aprueba con 5 de 6`;const box=document.createElement('div');el.append(h,box);
 render(box,Q[m],'q'+m,ok=>{S.quiz[m]=Math.max(S.quiz[m]||0,ok);save();paint();document.getElementById('q'+m+'-res').textContent=`${ok}/6 · ${ok>=5?'aprobado':'repasa y vuelve a intentarlo'}`;})});
 document.querySelectorAll('.case[data-m]').forEach(el=>{const m=el.dataset.m;renderCase(el,C[m],'c'+m,(ok,n,dec)=>{if(ok===n&&dec){S.cases[m]=true;save();paint()}document.getElementById('c'+m+'-res').textContent=`${ok}/${n} · ${ok===n?'caso resuelto':'todas las cifras dentro de margen, las decisiones correctas y, si lo hay, el texto con la extensión mínima'}`})});
 const pool=Object.values(Q).flat();let A=null,B=null;
@@ -1865,7 +1852,7 @@ render(document.getElementById('exA'),qs,'ex',ok=>{A=ok;document.getElementById(
 renderCase(document.getElementById('exB'),Object.assign({},FINAL,{t:'Parte B · '+FINAL.t}),'fx',(ok,n,dec)=>{const num=ok-(dec?1:0);B=(dec&&num>=7)?num:Math.min(num,6);tries.fx=0;document.getElementById('fx-res').textContent=`${num}/8 cifras · decisión ${dec?'correcta':'incorrecta'} · ${dec&&num>=7?'parte B aprobada':'necesitas 7 cifras y la decisión correcta'}`;fin()});
 ex.scrollIntoView&&ex.scrollIntoView({block:'start'})});
 function code(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return 'ETA-'+h.toString(16).toUpperCase().padStart(8,'0')}
-function cert(){const n=document.getElementById('cname').value.trim();if(!n||!S.exam)return;if(S.ph.filter(Boolean).length<10){document.getElementById('cert').innerHTML='<p style="font-weight:600">Marca las 10 fases del proyecto integrador como completadas para generar el certificado.</p>';return}S.name=n;save();
+function cert(){const n=document.getElementById('cname').value.trim();if(!n||!S.exam)return;if(S.ph.filter(Boolean).length<10){document.getElementById('cert').innerHTML='<p style="font-weight:600">Marca las 10 fases del <a href="#proyecto">proyecto integrador</a> como completadas para generar el certificado.</p>';return}S.name=n;save();
 document.getElementById('cert').innerHTML=`<div class="cert"><div style="font-weight:600">Certificado de finalización</div><h3>Curso de compra de empresas (ETA), de cero a holding</h3><div>Se certifica que</div><div class="nm">${esc(n)}</div><p style="margin:0 auto">ha completado los 22 módulos del curso con sus casos evaluados, el data room y las simulaciones de crisis (269 horas), y ha superado el examen final: test <b>${S.exam.a}/20</b> y caso de compra completo <b>${S.exam.b}/8</b> con la decisión correcta.</p><p style="margin:12px auto 0;font-weight:800">Proyecto integrador: declarado como completado por el alumno, no verificado externamente.</p><p style="margin:16px auto 0">${esc(S.exam.date)} · Código ${code(n+S.exam.date+S.exam.score)}</p><small>Curso autodidacta. Acredita la superación del examen de este curso; no es un título oficial ni lo emite ninguna institución.</small></div>`}
 document.getElementById('mk').addEventListener('click',cert);
 for(let i=1;i<=10;i++){const c=document.getElementById('ph'+i);if(!c)continue;c.checked=!!S.ph[i-1];c.addEventListener('change',()=>{S.ph[i-1]=c.checked;save()})}
@@ -1941,6 +1928,18 @@ mb.addEventListener('click',()=>{const o=document.body.classList.toggle('menu');
 document.addEventListener('click',e=>{if(document.body.classList.contains('menu')&&!e.target.closest('#side,#menu'))closeMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu(true)});
 $('skip').addEventListener('click',e=>{e.preventDefault();const v=document.querySelector('.view.on'),hd=v&&v.querySelector('h1,h2');if(hd){hd.setAttribute('tabindex','-1');hd.focus()}});
+
+/* copia de seguridad del progreso */
+const KS=['etaCurso1','etaVisitas','etaTema'],msg=t=>{$('eta-msg').textContent=t};
+$('eta-exp').addEventListener('click',()=>{const d={curso:'ETA',fecha:new Date().toISOString()};KS.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='curso-eta-progreso-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);msg('Copia descargada.')});
+$('eta-imp').addEventListener('click',()=>$('eta-file').click());
+$('eta-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const c=JSON.parse(d.etaCurso1||'null');if(!c||typeof c!=='object'||!c.quiz)throw 0;KS.forEach(k=>{if(typeof d[k]==='string')localStorage.setItem(k,d[k])});location.reload()}catch(err){msg('Ese archivo no es una copia válida del curso.')}e.target.value=''});
+let rs=0;$('eta-rst').addEventListener('click',()=>{if(!rs){rs=1;$('eta-rst').textContent='Pulsa otra vez para borrar';msg('Se borrará todo el progreso de este navegador. Exporta antes una copia si la quieres.');setTimeout(()=>{rs=0;$('eta-rst').textContent='Reiniciar'},5000);return}
+ KS.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.hash='';location.reload()});
+/* contador de palabras */
+document.querySelectorAll('.case textarea').forEach(ta=>{const min=+(ta.getAttribute('data-min')||0),wc=document.createElement('div');wc.className='wc';
+ const u=()=>{const n=ta.value.trim().split(/\s+/).filter(Boolean).length;wc.textContent=n+' palabra'+(n===1?'':'s')+(min?' · mínimo '+min:'');wc.classList.toggle('y',!!min&&n>=min)};ta.addEventListener('input',u);ta.after(wc);u()});
 addEventListener('hashchange',show);
 new MutationObserver(refresh).observe($('nav'),{subtree:true,attributes:true,attributeFilter:['class']});
 show();
