@@ -31,10 +31,12 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 </head>
 <body>
 
+<a class="skip" href="#plan" id="skip">Saltar al contenido</a>
 <div class="topbar"><button type="button" id="menu" aria-expanded="false" aria-controls="side">Índice</button><a href="#plan" class="tb">Curso ETA</a><span id="tpct">0 %</span></div>
 <div class="app"><aside id="side"><div class="brand"><a href="#plan">Curso ETA</a><span>De cero a holding · 269 h</span></div>
 <div class="prog"><div class="bar"><i id="hbar"></i></div><p><b id="hpct">0 %</b> completado · <span id="hmods">0/22</span> módulos</p></div>
-<nav id="nav" aria-label="Índice del curso"><a href="#plan" class="home">Cómo funciona</a><p class="gh">A · Finanzas</p><a href="#m1"><span class="n">1</span>Contabilidad</a><a href="#m2"><span class="n">2</span>Análisis financiero</a><a href="#m3"><span class="n">3</span>Finanzas corporativas</a><p class="gh">B · ETA y búsqueda</p><a href="#m4"><span class="n">4</span>El modelo ETA</a><a href="#m5"><span class="n">5</span>Levantar capital</a><a href="#m6"><span class="n">6</span>Tesis y originación</a><p class="gh">C · La compra</p><a href="#m7"><span class="n">7</span>Evaluar una pyme</a><a href="#m8"><span class="n">8</span>Valorar</a><a href="#m9"><span class="n">9</span>Modelo LBO</a><a href="#m10"><span class="n">10</span>Estructura y financiación</a><a href="#m11"><span class="n">11</span>Due diligence</a><a href="#m12"><span class="n">12</span>LOI y negociación</a><p class="gh">D · Dirigir</p><a href="#m13"><span class="n">13</span>Primeros 100 días</a><a href="#m14"><span class="n">14</span>Operar y crear valor</a><a href="#m15"><span class="n">15</span>Personas</a><a href="#m16"><span class="n">16</span>Comercial y mercado</a><a href="#m17"><span class="n">17</span>Tecnología e IA</a><p class="gh">E · Holding y España</p><a href="#m18"><span class="n">18</span>Holding</a><a href="#m19"><span class="n">19</span>Integración de compras</a><a href="#m20"><span class="n">20</span>Fiscalidad y derecho</a><a href="#m21"><span class="n">21</span>Financiación bancaria</a><a href="#m22"><span class="n">22</span>Ejecución y gobierno</a><p class="gh">Práctica</p><a href="#dataroom">Data room</a><a href="#crisis">Simulaciones de crisis</a><a href="#proyecto">Proyecto integrador</a><a href="#plantillas">Plantillas</a><p class="gh">Evaluación</p><a href="#examen">Examen y certificado</a><a href="#competencias">Certificado de competencias</a><a href="#fuentes">Fuentes</a></nav></aside><div class="content">
+<label class="theme">Tema <select id="theme"><option value="">Automático</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+<nav id="nav" aria-label="Índice del curso"><a href="#plan" class="home">Cómo funciona</a><details class="blk" data-b="A"><summary><span>A · Finanzas</span><small class="bp" id="bpA"></small></summary><a href="#m1"><span class="n">1</span>Contabilidad</a><a href="#m2"><span class="n">2</span>Análisis financiero</a><a href="#m3"><span class="n">3</span>Finanzas corporativas</a></details><details class="blk" data-b="B"><summary><span>B · ETA y búsqueda</span><small class="bp" id="bpB"></small></summary><a href="#m4"><span class="n">4</span>El modelo ETA</a><a href="#m5"><span class="n">5</span>Levantar capital</a><a href="#m6"><span class="n">6</span>Tesis y originación</a></details><details class="blk" data-b="C"><summary><span>C · La compra</span><small class="bp" id="bpC"></small></summary><a href="#m7"><span class="n">7</span>Evaluar una pyme</a><a href="#m8"><span class="n">8</span>Valorar</a><a href="#m9"><span class="n">9</span>Modelo LBO</a><a href="#m10"><span class="n">10</span>Estructura y financiación</a><a href="#m11"><span class="n">11</span>Due diligence</a><a href="#m12"><span class="n">12</span>LOI y negociación</a></details><details class="blk" data-b="D"><summary><span>D · Dirigir</span><small class="bp" id="bpD"></small></summary><a href="#m13"><span class="n">13</span>Primeros 100 días</a><a href="#m14"><span class="n">14</span>Operar y crear valor</a><a href="#m15"><span class="n">15</span>Personas</a><a href="#m16"><span class="n">16</span>Comercial y mercado</a><a href="#m17"><span class="n">17</span>Tecnología e IA</a></details><details class="blk" data-b="E"><summary><span>E · Holding y España</span><small class="bp" id="bpE"></small></summary><a href="#m18"><span class="n">18</span>Holding</a><a href="#m19"><span class="n">19</span>Integración de compras</a><a href="#m20"><span class="n">20</span>Fiscalidad y derecho</a><a href="#m21"><span class="n">21</span>Financiación bancaria</a><a href="#m22"><span class="n">22</span>Ejecución y gobierno</a></details><p class="gh">Práctica</p><a href="#dataroom">Data room</a><a href="#crisis">Simulaciones de crisis</a><a href="#proyecto">Proyecto integrador</a><a href="#plantillas">Plantillas</a><p class="gh">Evaluación</p><a href="#examen">Examen y certificado</a><a href="#competencias">Certificado de competencias</a><a href="#fuentes">Fuentes</a></nav></aside><div class="content">
 
 
 <style>
@@ -47,7 +49,11 @@ input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bord
 <p class="eyebrow">Curso de compra de empresas</p>
 <h1>ETA, de cero a holding</h1>
 <p class="lead">22 módulos, un data room, simulaciones de crisis y un proyecto integrador para aprender a comprar, financiar y dirigir una pyme en España.</p>
-<div class="resume"><div><b id="rtitle">Empieza por el módulo 1</b><span id="rsub">Contabilidad: el idioma de las empresas</span></div><a id="rgo" class="btn" href="#m1">Empezar</a></div>
+<div class="dash">
+<div class="resume"><div><small id="rkick">Continuar aprendiendo</small><b id="rtitle">Empieza por el módulo 1</b><span id="rsub"></span></div><a id="rgo" class="btn" href="#m1">Empezar</a></div>
+<div class="stats"><div><b id="dmods">0/22</b><span>módulos aprobados</span></div><div><b id="dhrs">0 h</b><span>de 269 h completadas</span></div><div><b id="dpct">0 %</b><span>del curso</span></div></div>
+<h2 class="h-it">Tu itinerario</h2><div class="itin" id="itin"></div>
+</div>
 <h2>Cómo funciona el curso</h2>
 <p>Todo el contenido está en la página: lecciones, ejercicios resueltos, un caso evaluado y un entregable. Un módulo se aprueba con el caso resuelto (todas las cifras dentro de margen y la decisión correcta) y el test (5 de 6). Haz los cálculos en tu Excel, no de cabeza. Los entregables mándamelos en el chat y los corrijo con rúbrica. El progreso se guarda en este navegador.</p>
 <div class="plan">
@@ -1572,6 +1578,22 @@ body.menu #side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
 .topbar button{min-height:40px;padding:0 14px;background:var(--soft);color:var(--ink);border:0}
 .topbar .tb{font-weight:700;color:var(--ink);text-decoration:none}.topbar #tpct{margin-left:auto;font-size:14px;color:var(--mut)}
 .band{padding-top:28px}}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;background:var(--ac);color:#fff;padding:10px 14px;border-radius:8px}.skip:focus{top:8px}
+.theme{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px 8px;font-size:13px;color:var(--mut)}.theme select{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.blk summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mut);margin:14px 0 2px;padding:6px 10px;border-radius:6px}.blk summary::-webkit-details-marker{display:none}
+.blk summary span::before{content:"▸";display:inline-block;width:14px;transition:transform .15s}.blk[open] summary span::before{transform:rotate(90deg)}.blk summary:hover{background:var(--soft)}.bp{font-weight:500;font-variant-numeric:tabular-nums}
+#nav a .n{position:relative}#nav a.go .n{color:transparent}#nav a.go .n::before{content:"";position:absolute;left:3px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;border:2px solid var(--ac);border-right-color:transparent;transform:rotate(45deg)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}[tabindex="-1"]:focus{outline:none}
+.dash{margin:24px 0 40px}.resume small{display:block;font-size:12.5px;font-weight:600;color:var(--ac);margin-bottom:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 28px}.stats div{background:var(--soft);border-radius:10px;padding:14px 16px}.stats b{display:block;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.stats span{font-size:13.5px;color:var(--mut)}
+.h-it{font-size:20px;margin:0 0 10px}.itin{display:grid;gap:8px}
+.itin a{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}.itin a:hover{border-color:var(--ac)}
+.itin b{font-size:15.5px;font-weight:600}.itin small{color:var(--mut);font-size:13.5px;font-variant-numeric:tabular-nums}.itin .bar{grid-column:1/-1;height:4px}
+.itin a.done small{color:var(--ac);font-weight:600}
+.mstat{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.mstat span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--mut)}.mstat span.y{background:var(--acs);color:var(--ac);font-weight:600}
+.case{border-left:4px solid var(--ac)!important}.case>h3::before{content:"Caso evaluado";display:block;font-size:12px;font-weight:600;color:var(--ac);letter-spacing:.02em;margin-bottom:4px}
+.warn{border-left:4px solid #c98a12}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stats div{padding:10px}.stats b{font-size:19px}.stats span{font-size:12px}.case,.quiz{padding:18px 16px}.pn a{font-size:14px}button{min-height:44px}}
 </style>
 <script>
 {
@@ -1846,11 +1868,21 @@ addEventListener('claude:export',e=>e.detail.setRows('#exam',[{Estado:document.g
 <script>
 {
 document.documentElement.classList.add('js');
-const views=[...document.querySelectorAll('.view')],order=views.map(v=>v.id),title=v=>{const h=v.querySelector('h1,h2');return h?h.textContent.replace(/^\d+\.\s*/,''):v.id};
+const $=id=>document.getElementById(id),views=[...document.querySelectorAll('.view')],title=v=>{const h=v.querySelector('h1,h2');return h?h.textContent.replace(/^\d+\.\s*/,''):v.id};
 const BLK={A:[1,3],B:[4,6],C:[7,12],D:[13,17],E:[18,22]},blk=n=>Object.keys(BLK).find(k=>n>=BLK[k][0]&&n<=BLK[k][1]);
 const BN={A:'Finanzas',B:'ETA y búsqueda',C:'La compra',D:'Dirigir',E:'Holding y España'};
+const VK='etaVisitas';let vis={};try{vis=JSON.parse(localStorage.getItem(VK))||{}}catch(e){}
+const st=()=>{try{return JSON.parse(localStorage.getItem('etaCurso1'))||{}}catch(e){return{}}};
+const ok=m=>{const a=document.querySelector(`#nav a[href="#m${m}"]`);return!!a&&a.classList.contains('ok')};
+/* tema */
+const th=$('theme');let tv='';try{tv=localStorage.getItem('etaTema')||''}catch(e){}
+const setT=v=>{v?document.documentElement.setAttribute('data-theme',v):document.documentElement.removeAttribute('data-theme');th.value=v};setT(tv);
+th.addEventListener('change',()=>{setT(th.value);try{localStorage.setItem('etaTema',th.value)}catch(e){}});
+/* resultados accesibles */
+document.querySelectorAll('.res').forEach(r=>{r.setAttribute('role','status');r.setAttribute('aria-live','polite')});
 document.querySelectorAll('.mod').forEach(v=>{const m=+v.id.slice(1),h=v.querySelector('.mh h2');h.id='lec-'+m;
  const c=document.createElement('p');c.className='crumb';c.textContent=`Bloque ${blk(m)} · ${BN[blk(m)]} · Módulo ${m} de 22`;v.querySelector('.mh').prepend(c);
+ const ms=document.createElement('p');ms.className='mstat';ms.id='ms'+m;v.querySelector('.mh').append(ms);
  const cs=v.querySelector('.case');if(cs)cs.id='caso-'+m;const qz=v.querySelector('.quiz');if(qz)qz.id='test-'+m;
  const en=[...v.querySelectorAll('p')].find(p=>p.textContent.startsWith('Entregable'));if(en)en.id='ent-'+m;
  const sb=document.createElement('nav');sb.className='sub';sb.setAttribute('aria-label','Partes del módulo');
@@ -1859,20 +1891,38 @@ document.querySelectorAll('.mod').forEach(v=>{const m=+v.id.slice(1),h=v.querySe
 views.forEach((v,i)=>{const pn=document.createElement('div');pn.className='pn';const p=views[i-1],n=views[i+1];
  pn.innerHTML=(p?`<a href="#${p.id}"><small>Anterior</small>${title(p)}</a>`:'')+(n?`<a class="nx" href="#${n.id}"><small>Siguiente</small>${title(n)}</a>`:'');
  (v.querySelector('.wrap')||v).append(pn)});
-function show(){const h=decodeURIComponent(location.hash.slice(1))||'plan';let t=document.getElementById(h);let v=t&&(t.classList.contains('view')?t:t.closest('.view'));if(!v){v=views[0];t=v}
+function stateM(m,S){if(ok(m))return'ok';return(vis[m]||(S.quiz||{})[m]||(S.cases||{})[m])?'go':''}
+function refresh(){const S=st();let n=0;
+ for(let m=1;m<=22;m++){const s=stateM(m,S),a=document.querySelector(`#nav a[href="#m${m}"]`);if(s==='ok')n++;a.classList.toggle('go',s==='go');
+  a.setAttribute('title',s==='ok'?'Aprobado':s==='go'?'En curso':'Sin empezar');
+  const q=(S.quiz||{})[m]||0,c=(S.cases||{})[m];$('ms'+m).innerHTML=`<span class="${s==='ok'?'y':''}">${s==='ok'?'Aprobado':s==='go'?'En curso':'Sin empezar'}</span><span class="${c?'y':''}">Caso ${c?'resuelto':'pendiente'}</span><span class="${q>=5?'y':''}">Test ${q?q+'/6':'pendiente'}</span><span>Entregable: envíalo para corrección</span>`}
+ let it='';for(const k in BLK){const[a,b]=BLK[k];let d=0;for(let m=a;m<=b;m++)if(ok(m))d++;const t=b-a+1;$('bp'+k).textContent=d+'/'+t;
+  const nx=[...Array(t)].map((_,i)=>a+i).find(m=>!ok(m))||a;it+=`<a href="#m${nx}" class="${d===t?'done':''}"><b>${k} · ${BN[k]}</b><small>${d===t?'Completado':d+'/'+t+' módulos'}</small><span class="bar"><i style="width:${d/t*100}%"></i></span></a>`}
+ const ph=(S.ph||[]).filter(Boolean).length,dr=!!(S.cases||{}).dr,cr=!!(S.cases||{}).cr;
+ it+=`<a href="#dataroom" class="${dr?'done':''}"><b>Data room</b><small>${dr?'Completado':'6 h'}</small></a><a href="#crisis" class="${cr?'done':''}"><b>Simulaciones de crisis</b><small>${cr?'Completado':'3 h'}</small></a><a href="#proyecto" class="${ph===10?'done':''}"><b>Proyecto integrador</b><small>${ph}/10 fases</small></a><a href="#examen"><b>Examen y certificados</b><small>${n===22&&dr&&cr?'Disponible':'Bloqueado'}</small></a>`;
+ $('itin').innerHTML=it;const hrs=n*10+(dr?6:0)+(cr?3:0)+ph*4;
+ $('dmods').textContent=n+'/22';$('dhrs').textContent=hrs+' h';$('dpct').textContent=$('hpct').textContent;
+ const nx=[...Array(22)].map((_,i)=>i+1).find(m=>!ok(m)),go=$('rgo');
+ if(nx){const v=$('m'+nx);$('rtitle').textContent=(n===0&&!vis[nx]?'Empieza por el módulo ':'Continúa por el módulo ')+nx;$('rsub').textContent=title(v);go.href='#m'+nx;go.textContent=n===0&&!vis[nx]?'Empezar':'Continuar'}
+ else{$('rtitle').textContent='Has aprobado los 22 módulos';$('rsub').textContent=dr&&cr?'Ya puedes hacer el examen final':'Sigue con el data room y las crisis';go.href=dr&&cr?'#examen':'#dataroom';go.textContent='Continuar'}
+ $('tpct').textContent=$('hpct').textContent}
+let first=true;
+function show(){const h=decodeURIComponent(location.hash.slice(1))||'plan';let t=$(h);let v=t&&(t.classList.contains('view')?t:t.closest('.view'));if(!v){v=views[0];t=v}
  views.forEach(x=>x.classList.toggle('on',x===v));
- document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+v.id));
- document.body.classList.remove('menu');document.getElementById('menu').setAttribute('aria-expanded','false');
+ if(/^m\d+$/.test(v.id)){const m=v.id.slice(1);if(!vis[m]){vis[m]=1;try{localStorage.setItem(VK,JSON.stringify(vis))}catch(e){}}}
+ document.querySelectorAll('#nav a').forEach(a=>{const c=a.getAttribute('href')==='#'+v.id;a.classList.toggle('cur',c);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(c){const d=a.closest('details');if(d)d.open=true}});
+ closeMenu(false);
  if(t===v)window.scrollTo(0,0);else t.scrollIntoView&&t.scrollIntoView({block:'start'});
- const c=document.querySelector('#nav a.cur');c&&c.scrollIntoView&&c.scrollIntoView({block:'nearest'});resume()}
-function resume(){const ok=[...document.querySelectorAll('#nav a[href^="#m"]')];const nx=ok.find(a=>!a.classList.contains('ok'));const go=document.getElementById('rgo');
- if(nx){const m=nx.getAttribute('href').slice(2),v=document.getElementById('m'+m);document.getElementById('rtitle').textContent=m==='1'&&!ok.some(a=>a.classList.contains('ok'))?'Empieza por el módulo 1':'Continúa por el módulo '+m;document.getElementById('rsub').textContent=title(v);go.href='#m'+m;go.textContent=m==='1'?'Empezar':'Continuar'}
- else{document.getElementById('rtitle').textContent='Has aprobado los 22 módulos';document.getElementById('rsub').textContent='Sigue con el data room, las crisis y el examen';go.href='#dataroom';go.textContent='Continuar'}
- document.getElementById('tpct').textContent=document.getElementById('hpct').textContent}
-document.getElementById('menu').addEventListener('click',()=>{const o=document.body.classList.toggle('menu');document.getElementById('menu').setAttribute('aria-expanded',o)});
-document.addEventListener('click',e=>{if(document.body.classList.contains('menu')&&!e.target.closest('#side,#menu'))document.body.classList.remove('menu')});
+ const hd=v.querySelector('h1,h2');if(hd&&!first){hd.setAttribute('tabindex','-1');hd.focus&&hd.focus({preventScroll:t!==v})}first=false;
+ const c=document.querySelector('#nav a.cur');c&&c.scrollIntoView&&c.scrollIntoView({block:'nearest'});refresh()}
+const mb=$('menu');
+function closeMenu(f){if(!document.body.classList.contains('menu'))return;document.body.classList.remove('menu');mb.setAttribute('aria-expanded','false');f&&mb.focus()}
+mb.addEventListener('click',()=>{const o=document.body.classList.toggle('menu');mb.setAttribute('aria-expanded',o);if(o){const a=document.querySelector('#nav a.cur')||document.querySelector('#nav a');a&&a.focus()}});
+document.addEventListener('click',e=>{if(document.body.classList.contains('menu')&&!e.target.closest('#side,#menu'))closeMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu(true)});
+$('skip').addEventListener('click',e=>{e.preventDefault();const v=document.querySelector('.view.on'),hd=v&&v.querySelector('h1,h2');if(hd){hd.setAttribute('tabindex','-1');hd.focus()}});
 addEventListener('hashchange',show);
-new MutationObserver(resume).observe(document.getElementById('nav'),{subtree:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(refresh).observe($('nav'),{subtree:true,attributes:true,attributeFilter:['class']});
 show();
 }
 </script>
