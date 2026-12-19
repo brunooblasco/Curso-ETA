@@ -1931,8 +1931,11 @@ $('skip').addEventListener('click',e=>{e.preventDefault();const v=document.query
 
 /* copia de seguridad del progreso */
 const KS=['etaCurso1','etaVisitas','etaTema'],msg=t=>{$('eta-msg').textContent=t};
-$('eta-exp').addEventListener('click',()=>{const d={curso:'ETA',fecha:new Date().toISOString()};KS.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='curso-eta-progreso-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);msg('Copia descargada.')});
+let dl=null;if(window.claude&&claude.use)claude.use('downloads').then(x=>{dl=x}).catch(()=>{});
+$('eta-exp').addEventListener('click',async()=>{const d={curso:'ETA',fecha:new Date().toISOString()};KS.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
+ const fn='curso-eta-progreso-'+new Date().toISOString().slice(0,10)+'.json',txt=JSON.stringify(d,null,2);
+ if(dl){try{await dl.save({filename:fn,data:txt});msg('Copia descargada.')}catch(e){msg('No se ha guardado la copia.')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);msg('Copia descargada.')});
 $('eta-imp').addEventListener('click',()=>$('eta-file').click());
 $('eta-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const c=JSON.parse(d.etaCurso1||'null');if(!c||typeof c!=='object'||!c.quiz)throw 0;KS.forEach(k=>{if(typeof d[k]==='string')localStorage.setItem(k,d[k])});location.reload()}catch(err){msg('Ese archivo no es una copia válida del curso.')}e.target.value=''});
 let rs=0;$('eta-rst').addEventListener('click',()=>{if(!rs){rs=1;$('eta-rst').textContent='Pulsa otra vez para borrar';msg('Se borrará todo el progreso de este navegador. Exporta antes una copia si la quieres.');setTimeout(()=>{rs=0;$('eta-rst').textContent='Reiniciar'},5000);return}
