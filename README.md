@@ -9,6 +9,8 @@ Curso en español sobre Entrepreneurship Through Acquisition (ETA) y search fund
 - Casos evaluados, tests y entregables con rúbrica en cada módulo.
 - Data room ficticio, once simulaciones de crisis, una simulación de tu primer año como CEO y un proyecto integrador.
 - Examen final, registro personal de progreso y una guía para que un profesional te evalúe.
+- Modelos de Excel en `modelos/`: LBO de tres estados, valoración y holding consolidado.
+- Un caso real español, glosario inglés-español y plantillas.
 
 ## Tiempo
 El texto son unas 45.000 palabras, unas 5 horas de lectura. El resto es trabajo práctico: ejercicios, casos, entregables, prácticas y proyecto, unas 290 horas estimadas en total.
