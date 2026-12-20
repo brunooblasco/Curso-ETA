@@ -8,3 +8,5 @@ Curso en español de Entrepreneurship Through Acquisition (ETA) y search funds: 
 - Unas 290 horas en total
 
 Todo está en un único archivo, `index.html`. Ábrelo en el navegador. El progreso se guarda en el propio navegador (localStorage).
+
+https://brunooblasco.github.io/Curso-ETA/
