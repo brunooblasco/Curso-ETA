@@ -27,13 +27,14 @@ function stateM(m,S){if(ok(m))return'ok';return(vis[m]||(S.quiz||{})[m]||(S.case
 function refresh(){const S=st();let n=0;
  for(let m=1;m<=22;m++){const s=stateM(m,S),a=document.querySelector(`#nav a[href="#m${m}"]`);if(s==='ok')n++;a.classList.toggle('go',s==='go');
   a.setAttribute('title',s==='ok'?'Aprobado':s==='go'?'En curso':'Sin empezar');
-  const q=(S.quiz||{})[m]||0,c=(S.cases||{})[m];$('ms'+m).innerHTML=`<span class="${s==='ok'?'y':''}">${s==='ok'?'Aprobado':s==='go'?'En curso':'Sin empezar'}</span><span class="${c?'y':''}">Caso ${c?'resuelto':'pendiente'}</span><span class="${q>=5?'y':''}">Test ${q?q+'/6':'pendiente'}</span><span>Entregable: envíalo para corrección</span>`}
- let it='';for(const k in BLK){const[a,b]=BLK[k];let d=0;for(let m=a;m<=b;m++)if(ok(m))d++;const t=b-a+1;$('bp'+k).textContent=d+'/'+t;
-  const nx=[...Array(t)].map((_,i)=>a+i).find(m=>!ok(m))||a;it+=`<a href="#m${nx}" class="${d===t?'done':''}"><b>${k} · ${BN[k]}</b><small>${d===t?'Completado':d+'/'+t+' módulos'}</small><span class="bar"><i style="width:${d/t*100}%"></i></span></a>`}
+  const q=(S.quiz||{})[m]||0,c=(S.cases||{})[m];$('ms'+m).innerHTML=`<span class="${s==='ok'?'y':''}">${s==='ok'?'Aprobado':s==='go'?'En curso':'Sin empezar'}</span><span class="${c?'y':''}">Caso ${c?'resuelto':'pendiente'}</span><span class="${q>=5?'y':''}">Test ${q?q+'/6':'pendiente'}</span><span>Entregable: autoevalúalo con su rúbrica</span>`}
+ let rt='',it='';for(const k in BLK){const[a,b]=BLK[k];let d=0;for(let m=a;m<=b;m++)if(ok(m))d++;const t=b-a+1;$('bp'+k).textContent=d+'/'+t;
+  const nx=[...Array(t)].map((_,i)=>a+i).find(m=>!ok(m))||a;rt+=`<a href="#m${nx}" class="st ${d===t?'done':d?'part':''}" style="--p:${d/t}"><span class="dot"></span><b>${BN[k]}</b><small>Módulos ${a}–${b}${d?' · '+d+'/'+t:''}</small></a>`}
+ $('route').innerHTML=rt;
  const ph=(S.ph||[]).filter(Boolean).length,dr=!!(S.cases||{}).dr,cr=!!(S.cases||{}).cr,ceo=!!(S.cases||{}).ceo;
  it+=`<a href="#dataroom" class="${dr?'done':''}"><b>Data room</b><small>${dr?'Completado':'6 h'}</small></a><a href="#crisis" class="${cr?'done':''}"><b>Simulaciones de crisis</b><small>${cr?'Completado':'4 h'}</small></a><a href="#ceo" class="${ceo?'done':''}"><b>Tu primer año como CEO</b><small>${ceo?'Completado':'20 h'}</small></a><a href="#proyecto" class="${ph===10?'done':''}"><b>Proyecto integrador</b><small>${ph}/10 fases</small></a><a href="#examen"><b>Examen final</b><small>${n===22&&dr&&cr&&ceo?'Disponible':'Bloqueado'}</small></a>`;
  $('itin').innerHTML=it;const hrs=n*10+(dr?6:0)+(cr?4:0)+(ceo?20:0)+ph*4;
- $('dmods').textContent=n+'/22';$('dhrs').textContent=hrs+' h';$('dpct').textContent=$('hpct').textContent;
+ $('side').classList.toggle('zero',n===0&&!Object.keys(vis).length&&!ph);
  const nx=[...Array(22)].map((_,i)=>i+1).find(m=>!ok(m)),go=$('rgo');
  if(nx){const v=$('m'+nx);$('rtitle').textContent=(n===0&&!vis[nx]?'Empieza por el módulo ':'Continúa por el módulo ')+nx;$('rsub').textContent=title(v);go.href='#m'+nx;go.textContent=n===0&&!vis[nx]?'Empezar':'Continuar'}
  else{$('rtitle').textContent='Has aprobado los 22 módulos';$('rsub').textContent=dr&&cr&&ceo?'Ya puedes hacer el examen final':'Sigue con las prácticas: data room, crisis y primer año como CEO';go.href=dr&&cr&&ceo?'#examen':(!dr?'#dataroom':!cr?'#crisis':'#ceo');go.textContent='Continuar'}
@@ -68,6 +69,13 @@ let rs=0;$('eta-rst').addEventListener('click',()=>{if(!rs){rs=1;$('eta-rst').te
 /* contador de palabras */
 document.querySelectorAll('.case textarea').forEach(ta=>{const min=+(ta.getAttribute('data-min')||0),wc=document.createElement('div');wc.className='wc';
  const u=()=>{const n=ta.value.trim().split(/\s+/).filter(Boolean).length;wc.textContent=n+' palabra'+(n===1?'':'s')+(min?' · mínimo '+min:'');wc.classList.toggle('y',!!min&&n>=min)};ta.addEventListener('input',u);ta.after(wc);u()});
+/* tipos de bloque, cifras y notas */
+document.querySelectorAll('.box').forEach(b=>{const h=(b.querySelector('h4')||{}).textContent||'';
+ if(/^Ejercicio/.test(h))b.classList.add('b-ex');else if(/^Ejemplo/.test(h))b.classList.add('b-ej');else if(/^(Modelo descargable|Caso|La empresa)/.test(h))b.classList.add('b-real');else if(/^Fórmula/.test(h))b.classList.add('b-fx')});
+const NUM=/^[−\-+(≈]?\s*[\d.,]+\s*(%|€|M€|k€|x|h|días|años|meses)?\)?$/;
+document.querySelectorAll('.wrap table:not(.no-num) td').forEach(td=>{const t=td.textContent.replace(/\u00a0/g,' ').trim();if(td.cellIndex>0&&NUM.test(t)){td.classList.add('num');if(/^[−\-(]/.test(t))td.classList.add('neg')}});
+document.querySelectorAll('.wrap table tr').forEach(tr=>{const f=(tr.cells[0]||{}).textContent||'';if(/^(Total|=)/.test(f.trim()))tr.classList.add('tot')});
+if(window.NOTAS)document.querySelectorAll('.mod').forEach(v=>{const t=(NOTAS[v.id.slice(1)]||'').trim();if(!t)return;const d=document.createElement('aside');d.className='voz';d.innerHTML='<b>Por qué importa</b><p></p>';d.querySelector('p').textContent=t;v.querySelector('.sub').after(d)});
 addEventListener('hashchange',show);
 new MutationObserver(refresh).observe($('nav'),{subtree:true,attributes:true,attributeFilter:['class']});
 show();

@@ -6,7 +6,7 @@
 <title>Curso ETA completo</title>
 <meta name="claude:search" content="Curso completo en español de Entrepreneurship Through Acquisition (ETA) y search funds, desde leer un balance hasta montar un holding. Plataforma de estudio con índice lateral por bloques, un módulo por pantalla, casos evaluados, tests, data room, simulaciones de crisis, proyecto integrador, plantillas, examen final, registro de progreso y evaluación externa. Diseño sobrio en blanco con acento verde, modo oscuro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/curso.css"><script>{const lab=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};let t;addEventListener('DOMContentLoaded',()=>{lab();new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches('table,tr,td')||n.querySelector&&n.querySelector('table'))))){clearTimeout(t);t=setTimeout(lab,50)}}).observe(document.body,{childList:true,subtree:true})})}</script>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -22,13 +22,21 @@
 
 
 <section class="band view" id="plan"><div class="wrap">
-<p class="eyebrow">Curso de compra de empresas</p>
+<header class="cover">
+<p class="eyebrow">Cuaderno de operaciones · Curso de compra de empresas</p>
 <h1>ETA, de cero a holding</h1>
-<p class="lead">22 módulos, un data room, simulaciones de crisis y un proyecto integrador para aprender a comprar, financiar y dirigir una pyme en España.</p>
+<p class="lead">Cómo comprar, financiar y dirigir una pyme en España: desde leer un balance hasta construir un holding.</p>
+<div class="cover-g">
+<div><h3>Qué es</h3><p>22 módulos con lecciones, casos evaluados y entregables, un data room, crisis, un año como CEO y un proyecto integrador. Gratis y en español.</p></div>
+<div><h3>Para quién</h3><p>Para quien se plantea un search fund o comprar una pyme, quien trabaja en una y quiere entender sus números, y dueños que piensan vender.</p></div>
+<div><h3>Pruébalo</h3><p>Abre el <a href="#m9">módulo 9, el modelo LBO</a>: es el corazón técnico del curso.</p></div>
+</div>
+<div class="author"><span class="ph"><span>BB</span><img src="img/autor.jpg" alt="Bruno Blasco" onerror="this.remove()"></span><div><b>Bruno Blasco</b><span>Estudiante de Ingeniería del Software en la UCM y responsable de administración y finanzas en una pyme familiar de reformas. <a href="#sobre">Por qué hice este curso</a></span></div></div>
+</header>
 <div class="dash">
-<div class="resume"><div><small id="rkick">Continuar aprendiendo</small><b id="rtitle">Empieza por el módulo 1</b><span id="rsub"></span></div><a id="rgo" class="btn" href="#m1">Empezar</a></div>
-<div class="stats"><div><b id="dmods">0/22</b><span>módulos aprobados</span></div><div><b id="dhrs">0&nbsp;h</b><span>de unas 290&nbsp;h de trabajo estimadas</span></div><div><b id="dpct">0&nbsp;%</b><span>del curso</span></div></div>
-<h2 class="h-it">Tu itinerario</h2><div class="itin" id="itin"></div>
+<div class="resume"><div><small id="rkick">Continuar</small><b id="rtitle">Empieza por el módulo 1</b><span id="rsub"></span></div><a id="rgo" class="btn" href="#m1">Empezar</a></div>
+<h2 class="h-it">Tu recorrido</h2><div class="route" id="route"></div>
+<h3 class="h-pr">Prácticas y evaluación</h3><div class="itin" id="itin"></div>
 </div>
 <h2>Cómo funciona el curso</h2>
 <p>Todo el contenido está en la página: lecciones, ejercicios resueltos, un caso evaluado y un entregable. Un módulo se aprueba con el caso resuelto (todas las cifras dentro de margen y la decisión correcta) y el test (5 de 6). Haz los cálculos en una hoja de cálculo, no de cabeza. Los entregables se corrigen con su rúbrica: autoevalúate con ella y, mejor, pide a un mentor o a otro alumno que los revise. El progreso se guarda en este navegador.</p>
@@ -644,13 +652,24 @@
 <div class="cols"><div>
 <h3>Las piezas</h3>
 <ol><li><b>Fuentes y usos:</b> en qué se gasta (precio, costes de la operación, caja mínima) y de dónde viene (deuda, vendedor, capital).</li><li><b>Proyección operativa</b> a 5–7&nbsp;años: ventas, márgenes, capex, circulante.</li><li><b>Calendario de deuda:</b> intereses y amortización de cada tramo.</li><li><b>Cobertura:</b> DSCR anual.</li><li><b>Salida:</b> múltiplo de salida, deuda pendiente, retorno.</li><li><b>Sensibilidades:</b> precio, crecimiento y caída del 20&nbsp;% del EBITDA.</li></ol>
+<div class="box b-fx"><h4>Fórmulas clave</h4>
+<p><b>DSCR</b> = (EBITDA − impuestos − capex de mantenimiento) ÷ (intereses + devolución de principal)</p>
+<p><b>MOIC</b> = valor del capital en la salida ÷ capital invertido</p>
+<p><b>TIR</b> ≈ MOIC<sup>1/años</sup> − 1 <span class="mut">(sin dividendos intermedios)</span></p>
+<p><b>Deuda neta / EBITDA</b> = (deuda financiera − caja) ÷ EBITDA</p></div>
 <div class="box"><h4>Ejemplo completo</h4>
-<p>EBITDA 1,0&nbsp;M€. Precio 5,5x = 5,5&nbsp;M€ + 0,3&nbsp;M€ de costes = <b>usos 5,8&nbsp;M€</b>. Fuentes: banco 2,75&nbsp;M€ (2,75x EBITDA), préstamo del vendedor 0,8&nbsp;M€, capital 2,25&nbsp;M€.</p>
-<p>Año 5: EBITDA 1,3&nbsp;M€, salida a 6x = 7,8&nbsp;M€. Deuda pendiente 1,0&nbsp;M€. Capital = 6,8&nbsp;M€ → <b>MOIC 3,0x, TIR ≈ 24,6&nbsp;%</b>. Palancas: crecimiento del EBITDA (+1,65&nbsp;M€ de valor), repago de deuda (+2,55&nbsp;M€) y expansión del múltiplo (+0,65&nbsp;M€), menos los costes de la operación (−0,3&nbsp;M€).</p></div>
+<p>Una empresa con 1,0&nbsp;M€ de EBITDA, comprada a 5,5x y vendida en el año 5 a 6,0x. Cifras en M€.</p>
+<div class="su"><table class="cuenta"><caption>Usos</caption><tbody><tr><td>Precio (5,5x EBITDA)</td><td>5,50</td></tr><tr><td>Costes de la operación</td><td>0,30</td></tr><tr class="tot"><td>Total</td><td>5,80</td></tr></tbody></table>
+<table class="cuenta"><caption>Fuentes</caption><tbody><tr><td>Deuda bancaria (2,75x EBITDA)</td><td>2,75</td></tr><tr><td>Préstamo del vendedor</td><td>0,80</td></tr><tr><td>Capital</td><td>2,25</td></tr><tr class="tot"><td>Total</td><td>5,80</td></tr></tbody></table></div>
+<table class="cuenta"><caption>Salida en el año 5</caption><tbody><tr><td>EBITDA del año 5</td><td>1,30</td></tr><tr><td>Valor de empresa (6,0x)</td><td>7,80</td></tr><tr><td>Deuda pendiente</td><td>−1,00</td></tr><tr class="tot"><td>Valor del capital</td><td>6,80</td></tr><tr><td>MOIC (6,80 ÷ 2,25)</td><td>3,0x</td></tr><tr><td>TIR</td><td>≈&nbsp;24,6&nbsp;%</td></tr></tbody></table>
+<figure><svg class="chart" viewBox="0 0 600 290" role="img" aria-label="Gráfico en cascada del valor del capital: de 2,25 a 6,80 M€"><line class="ax" x1="30" y1="230" x2="590" y2="230"/><rect class="t" x="40" y="167.5" width="64" height="62.5"/><text class="v" x="72" y="161.5">2,25</text><text class="l" x="72" y="248">Capital</text><text class="l" x="72" y="264">inicial</text><line class="cn" x1="104" y1="167.5" x2="132" y2="167.5"/><rect class="p" x="132" y="121.7" width="64" height="45.8"/><text class="v" x="164" y="115.7">+1,65</text><text class="l" x="164" y="248">Crecimiento</text><text class="l" x="164" y="264">del EBITDA</text><line class="cn" x1="196" y1="121.7" x2="224" y2="121.7"/><rect class="p" x="224" y="50.8" width="64" height="70.8"/><text class="v" x="256" y="44.8">+2,55</text><text class="l" x="256" y="248">Repago</text><text class="l" x="256" y="264">de deuda</text><line class="cn" x1="288" y1="50.8" x2="316" y2="50.8"/><rect class="p" x="316" y="32.8" width="64" height="18.1"/><text class="v" x="348" y="26.8">+0,65</text><text class="l" x="348" y="248">Múltiplo</text><text class="l" x="348" y="264">de salida</text><line class="cn" x1="380" y1="32.8" x2="408" y2="32.8"/><rect class="n" x="408" y="32.8" width="64" height="8.3"/><text class="v" x="440" y="26.8">−0,30</text><text class="l" x="440" y="248">Costes</text><text class="l" x="440" y="264">de la compra</text><line class="cn" x1="472" y1="41.1" x2="500" y2="41.1"/><rect class="t" x="500" y="41.1" width="64" height="188.9"/><text class="v" x="532" y="35.1">6,80</text><text class="l" x="532" y="248">Capital</text><text class="l" x="532" y="264">en la salida</text></svg><figcaption>De dónde sale el valor (M€): el repago de la deuda aporta más que el crecimiento del EBITDA.</figcaption></figure></div>
 </div><div>
 <h3>La cobertura del servicio de la deuda</h3>
 <p><b>DSCR = (EBITDA − impuestos − capex de mantenimiento) / (intereses + principal).</b> Orientativo: muchos bancos piden entre 1,2x y 1,5x según el sector, la estabilidad del negocio y las garantías.</p>
-<div class="box"><h4>Ejemplo: el modelo no aguanta</h4><p>Con el deal anterior: caja disponible = 1,0 − 0,15 − 0,10 = 0,75&nbsp;M€. Banco a 6&nbsp;años al 6&nbsp;%: intereses 0,165 + principal 0,458; vendedor al 5&nbsp;%: 0,04. Servicio = 0,663&nbsp;M€ → <b>DSCR 1,13x</b>, demasiado justo. Alargar el banco a 7&nbsp;años baja el principal a 0,393 → servicio 0,598 → <b>DSCR 1,25x</b>. Con una caída del 20&nbsp;% del EBITDA el DSCR baja a 0,92x: hay que negociar carencia del préstamo del vendedor.</p></div>
+<div class="box"><h4>Ejemplo: el modelo no aguanta</h4><p>Con el deal anterior, primer año. Cifras en M€.</p>
+<table class="cuenta"><tbody><tr><td>EBITDA</td><td>1,000</td></tr><tr><td>Impuestos</td><td>−0,150</td></tr><tr><td>Capex de mantenimiento</td><td>−0,100</td></tr><tr class="tot"><td>Caja disponible para la deuda</td><td>0,750</td></tr><tr><td>Intereses del banco (6&nbsp;%)</td><td>0,165</td></tr><tr><td>Principal del banco (6 años)</td><td>0,458</td></tr><tr><td>Intereses del vendedor (5&nbsp;%)</td><td>0,040</td></tr><tr class="tot"><td>Servicio de la deuda</td><td>0,663</td></tr><tr class="tot"><td>DSCR (0,750 ÷ 0,663)</td><td>1,13x</td></tr></tbody></table>
+<p>Demasiado justo. Alargar el banco a 7 años baja el principal a 0,393 y el servicio a 0,598: el DSCR sube a 1,25x. Pero si el EBITDA cae un 20&nbsp;%, baja a 0,92x: hay que negociar una carencia en el préstamo del vendedor.</p>
+<figure><svg class="chart" viewBox="0 0 600 250" role="img" aria-label="DSCR en tres escenarios frente al covenant de 1,20x"><line class="ax" x1="30" y1="200" x2="590" y2="200"/><rect class="n" x="80" y="79.5" width="90" height="120.5"/><text class="v" x="125" y="73.5">1,13x</text><text class="l" x="125" y="220">Banco a 6 años</text><rect class="p" x="250" y="66.7" width="90" height="133.3"/><text class="v" x="295" y="60.7">1,25x</text><text class="l" x="295" y="220">Banco a 7 años</text><rect class="n" x="420" y="101.9" width="90" height="98.1"/><text class="v" x="465" y="95.9">0,92x</text><text class="l" x="465" y="220">7 años y EBITDA −20 %</text><line class="cov" x1="30" y1="72.0" x2="590" y2="72.0"/><text class="cl" x="588" y="66.0">Covenant 1,20x</text></svg><figcaption>DSCR del primer año en tres escenarios frente al covenant.</figcaption></figure></div>
 <div class="warn"><b>Errores típicos:</b> proyectar crecimiento desde el año 1 (el primer año sueles empeorar algo); olvidar el circulante cuando creces; usar un múltiplo de salida mayor que el de entrada como caso base; no modelar impuestos.</div>
 </div></div>
 <h3>Fuentes de este módulo</h3>
@@ -1803,7 +1822,7 @@ Beneficio neto,,,,,
 
 </div></div>
 <script src="js/curso.js"></script>
-<script src="js/interfaz.js"></script>
+<script src="js/notas.js"></script><script src="js/interfaz.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
