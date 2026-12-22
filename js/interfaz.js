@@ -1,62 +1,80 @@
 {
+const $=id=>document.getElementById(id),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 document.documentElement.classList.add('js');
-const $=id=>document.getElementById(id),views=[...document.querySelectorAll('.view')],title=v=>{const h=v.querySelector('h1,h2');return h?h.textContent.replace(/^\d+\.\s*/,''):v.id};
-const BLK={A:[1,3],B:[4,6],C:[7,12],D:[13,17],E:[18,22]},blk=n=>Object.keys(BLK).find(k=>n>=BLK[k][0]&&n<=BLK[k][1]);
-const BN={A:'Finanzas',B:'ETA y búsqueda',C:'La compra',D:'Dirigir',E:'Holding y España'};
-const VK='etaVisitas';let vis={};try{vis=JSON.parse(localStorage.getItem(VK))||{}}catch(e){}
-const st=()=>{try{return JSON.parse(localStorage.getItem('etaCurso1'))||{}}catch(e){return{}}};
-const ok=m=>{const a=document.querySelector(`#nav a[href="#m${m}"]`);return!!a&&a.classList.contains('ok')};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DK='etaLecciones';let done=load(DK,{});
+const S=()=>{const s=load('etaCurso1',{});return{quiz:s.quiz||{},cases:s.cases||{},ph:s.ph||[],exam:s.exam}};
+const okM=m=>{const a=document.querySelector(`#nav .mr a[href="#m${m}"]`);return!!a&&a.classList.contains('ok')};
+const views=$$('.view'),lecs=$$('.mod .lec').map(l=>l.id);
+/* orden de lectura: portada, módulos y lecciones, prácticas */
+const order=['plan'];for(let m=1;m<=22;m++){order.push('m'+m,...lecs.filter(i=>i.startsWith('m'+m+'-')&&!i.endsWith('-0')))}
+order.push('dataroom','crisis','ceo','proyecto','examen','competencias','plantillas','fuentes','sobre');
+const name=id=>{const l=/^m\d+$/.test(id)?$(id+'-0'):$(id),h=l&&l.querySelector('h1,h2');return h?h.textContent.replace(/^Módulo \d+/,''):id};
 /* tema */
 const th=$('theme');let tv='';try{tv=localStorage.getItem('etaTema')||''}catch(e){}
 const setT=v=>{v?document.documentElement.setAttribute('data-theme',v):document.documentElement.removeAttribute('data-theme');th.value=v};setT(tv);
 th.addEventListener('change',()=>{setT(th.value);try{localStorage.setItem('etaTema',th.value)}catch(e){}});
-/* resultados accesibles */
-document.querySelectorAll('.res').forEach(r=>{r.setAttribute('role','status');r.setAttribute('aria-live','polite')});
-document.querySelectorAll('.mod').forEach(v=>{const m=+v.id.slice(1),h=v.querySelector('.mh h2');h.id='lec-'+m;
- const c=document.createElement('p');c.className='crumb';c.textContent=`Bloque ${blk(m)} · ${BN[blk(m)]} · Módulo ${m} de 22`;v.querySelector('.mh').prepend(c);
- const ms=document.createElement('p');ms.className='mstat';ms.id='ms'+m;v.querySelector('.mh').append(ms);
- const cs=v.querySelector('.case');if(cs)cs.id='caso-'+m;const qz=v.querySelector('.quiz');if(qz)qz.id='test-'+m;
- const en=[...v.querySelectorAll('p')].find(p=>p.textContent.startsWith('Entregable'));if(en)en.id='ent-'+m;
- const sb=document.createElement('nav');sb.className='sub';sb.setAttribute('aria-label','Partes del módulo');
- sb.innerHTML=`<a href="#lec-${m}">Lección</a><a href="#ent-${m}">Entregable</a><a href="#caso-${m}">Caso evaluado</a><a href="#test-${m}">Test</a>`;
- v.querySelector('.mh').after(sb)});
-views.forEach((v,i)=>{const pn=document.createElement('div');pn.className='pn';const p=views[i-1],n=views[i+1];
- pn.innerHTML=(p?`<a href="#${p.id}"><small>Anterior</small>${title(p)}</a>`:'')+(n?`<a class="nx" href="#${n.id}"><small>Siguiente</small>${title(n)}</a>`:'');
- (v.querySelector('.wrap')||v).append(pn)});
-function stateM(m,S){if(ok(m))return'ok';return(vis[m]||(S.quiz||{})[m]||(S.cases||{})[m])?'go':''}
-function refresh(){const S=st();let n=0;
- for(let m=1;m<=22;m++){const s=stateM(m,S),a=document.querySelector(`#nav a[href="#m${m}"]`);if(s==='ok')n++;a.classList.toggle('go',s==='go');
-  a.setAttribute('title',s==='ok'?'Aprobado':s==='go'?'En curso':'Sin empezar');
-  const q=(S.quiz||{})[m]||0,c=(S.cases||{})[m];$('ms'+m).innerHTML=`<span class="${s==='ok'?'y':''}">${s==='ok'?'Aprobado':s==='go'?'En curso':'Sin empezar'}</span><span class="${c?'y':''}">Caso ${c?'resuelto':'pendiente'}</span><span class="${q>=5?'y':''}">Test ${q?q+'/6':'pendiente'}</span><span>Entregable: autoevalúalo con su rúbrica</span>`}
- let rt='',it='';for(const k in BLK){const[a,b]=BLK[k];let d=0;for(let m=a;m<=b;m++)if(ok(m))d++;const t=b-a+1;$('bp'+k).textContent=d+'/'+t;
-  const nx=[...Array(t)].map((_,i)=>a+i).find(m=>!ok(m))||a;rt+=`<a href="#m${nx}" class="st ${d===t?'done':d?'part':''}" style="--p:${d/t}"><span class="dot"></span><b>${BN[k]}</b><small>Módulos ${a}–${b}${d?' · '+d+'/'+t:''}</small></a>`}
- $('route').innerHTML=rt;
- const ph=(S.ph||[]).filter(Boolean).length,dr=!!(S.cases||{}).dr,cr=!!(S.cases||{}).cr,ceo=!!(S.cases||{}).ceo;
- it+=`<a href="#dataroom" class="${dr?'done':''}"><b>Data room</b><small>${dr?'Completado':'6 h'}</small></a><a href="#crisis" class="${cr?'done':''}"><b>Simulaciones de crisis</b><small>${cr?'Completado':'4 h'}</small></a><a href="#ceo" class="${ceo?'done':''}"><b>Tu primer año como CEO</b><small>${ceo?'Completado':'20 h'}</small></a><a href="#proyecto" class="${ph===10?'done':''}"><b>Proyecto integrador</b><small>${ph}/10 fases</small></a><a href="#examen"><b>Examen final</b><small>${n===22&&dr&&cr&&ceo?'Disponible':'Bloqueado'}</small></a>`;
- $('itin').innerHTML=it;const hrs=n*10+(dr?6:0)+(cr?4:0)+(ceo?20:0)+ph*4;
- $('side').classList.toggle('zero',n===0&&!Object.keys(vis).length&&!ph);
- const nx=[...Array(22)].map((_,i)=>i+1).find(m=>!ok(m)),go=$('rgo');
- if(nx){const v=$('m'+nx);$('rtitle').textContent=(n===0&&!vis[nx]?'Empieza por el módulo ':'Continúa por el módulo ')+nx;$('rsub').textContent=title(v);go.href='#m'+nx;go.textContent=n===0&&!vis[nx]?'Empezar':'Continuar'}
- else{$('rtitle').textContent='Has aprobado los 22 módulos';$('rsub').textContent=dr&&cr&&ceo?'Ya puedes hacer el examen final':'Sigue con las prácticas: data room, crisis y primer año como CEO';go.href=dr&&cr&&ceo?'#examen':(!dr?'#dataroom':!cr?'#crisis':'#ceo');go.textContent='Continuar'}
- $('tpct').textContent=$('hpct').textContent}
+$$('.res').forEach(r=>{r.setAttribute('role','status');r.setAttribute('aria-live','polite')});
+/* tipos de bloque y cifras alineadas */
+$$('.box').forEach(b=>{const h=(b.querySelector('h4')||{}).textContent||'';if(/^Ejercicio/.test(h))b.classList.add('b-ex');else if(/^Fórmula/.test(h))b.classList.add('b-fx')});
+const NUM=/^[−\-+(≈]*\s*[\d.,]+\s*(%|€|M€|k€|x|h|días|años|meses)?\)?$/;
+$$('.wrap table:not(.no-num) td').forEach(td=>{const t=td.textContent.replace(/\u00a0/g,' ').trim();if(td.cellIndex>0&&NUM.test(t)){td.classList.add('num');if(/^[−\-(]/.test(t))td.classList.add('neg')}});
+$$('.wrap table tr').forEach(tr=>{const f=(tr.cells[0]||{}).textContent||'';if(/^(Total|=)/.test(f.trim()))tr.classList.add('tot')});
+if(window.NOTAS)$$('.mod').forEach(v=>{const t=(NOTAS[v.id.slice(1)]||'').trim();if(!t)return;const d=document.createElement('aside');d.className='voz';d.innerHTML='<b>Por qué importa</b><p></p>';d.querySelector('p').textContent=t;v.querySelector('.ov .lead').after(d)});
+/* estado de cada lección: las de caso y test se completan solas al aprobar */
+function sync(){const s=S();$$('.mod .lec').forEach(l=>{const c=l.querySelector('.case[data-m]'),q=l.querySelector('.quiz[data-m]');if(c&&s.cases[c.dataset.m])done[l.id]=1;if(q&&(s.quiz[q.dataset.m]||0)>=5)done[l.id]=1});put(DK,done)}
+const real=lecs.filter(i=>!i.endsWith('-0'));
+let cur='plan';
+function refresh(){sync();const s=S();
+ $$('#nav li a,.toc a').forEach(a=>a.classList.toggle('dn',!!done[a.getAttribute('href').slice(1)]));
+ const n=real.filter(i=>done[i]).length,p=Math.round(n/real.length*100);$('tpct').textContent=p+' % completado';$('tbar').style.width=p+'%';
+ let pass=0;for(let m=1;m<=22;m++){const ok=okM(m),mine=real.filter(i=>i.startsWith('m'+m+'-')),d=mine.filter(i=>done[i]).length,q=s.quiz[m]||0,c=s.cases[m];if(ok)pass++;
+  $('ms'+m).innerHTML=`<span class="${ok?'y':''}">${ok?'Aprobado':d?'En curso':'Sin empezar'}</span><span>${d} de ${mine.length} partes hechas</span><span class="${c?'y':''}">Caso ${c?'resuelto':'pendiente'}</span><span class="${q>=5?'y':''}">Test ${q?q+'/6':'pendiente'}</span>`;
+  const nx=mine.find(i=>!done[i]),g=$('mgo'+m);g.href='#'+(nx||mine[0]);g.textContent=!d?'Empezar módulo':nx?'Continuar módulo':'Repasar módulo'}
+ const ph=s.ph.filter(Boolean).length,dr=!!s.cases.dr,cr=!!s.cases.cr,ceo=!!s.cases.ceo,row=(i,t,d,x)=>`<a href="#${i}" class="${d?'done':''}"><b>${t}</b><small>${d?'Completado':x}</small></a>`;
+ $('itin').innerHTML=row('dataroom','Data room: encuentra los problemas de una empresa',dr,'6 h')+row('crisis','Once simulaciones de crisis',cr,'4 h')+row('ceo','Tu primer año como CEO',ceo,'20 h')+row('proyecto','Proyecto integrador',ph===10,ph+'/10 fases · 40 h')+row('examen','Examen final y diploma',!!s.exam,pass===22&&dr&&cr&&ceo?'Disponible':'Se abre al aprobar los módulos y las prácticas');
+ const nx=real.find(i=>!done[i]),go=$('rgo');
+ if(nx){const m=nx.match(/\d+/)[0];$('rtitle').textContent=n?'Continúa donde lo dejaste':'Empieza por el módulo 1';$('rsub').textContent=`Módulo ${m} · ${name(nx)}`;go.href='#'+nx;go.textContent=n?'Continuar':'Empezar'}
+ else{const t=!dr?'dataroom':!cr?'crisis':!ceo?'ceo':'examen';$('rtitle').textContent='Has completado las lecciones';$('rsub').textContent='Siguiente: '+name(t);go.href='#'+t;go.textContent='Continuar'}
+ foot()}
+function foot(){const i=order.indexOf(cur),p=order[i-1],b=$('fdone'),l=$(cur),L=real.includes(cur),test=L&&l.querySelector('.case,.quiz');
+ $('fprev').hidden=!p;if(p)$('fprev').href='#'+p;b.hidden=i<0||!order[i+1];b.textContent=!L||test||done[cur]?'Continuar':'Completar y continuar'}
+$('fdone').addEventListener('click',()=>{const l=$(cur);if(real.includes(cur)&&!l.querySelector('.case,.quiz')){done[cur]=1;put(DK,done)}const n=order[order.indexOf(cur)+1];if(n)location.hash=n});
+/* navegación */
+const open=(m,o)=>{const d=document.querySelector(`.nm[data-m="${m}"]`);if(!d)return;d.querySelector('ul').hidden=!o;d.querySelector('.tg').setAttribute('aria-expanded',o)};
+$$('.nm').forEach(d=>d.querySelector('.tg').addEventListener('click',()=>open(d.dataset.m,d.querySelector('ul').hidden)));
 let first=true;
-function show(){const h=decodeURIComponent(location.hash.slice(1))||'plan';let t=$(h);let v=t&&(t.classList.contains('view')?t:t.closest('.view'));if(!v){v=views[0];t=v}
- views.forEach(x=>x.classList.toggle('on',x===v));
- if(/^m\d+$/.test(v.id)){const m=v.id.slice(1);if(!vis[m]){vis[m]=1;try{localStorage.setItem(VK,JSON.stringify(vis))}catch(e){}}}
- document.querySelectorAll('#nav a').forEach(a=>{const c=a.getAttribute('href')==='#'+v.id;a.classList.toggle('cur',c);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(c){const d=a.closest('details');if(d)d.open=true}});
+function show(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}h=h||'plan';
+ /* enlaces antiguos */
+ const old=h.match(/^(lec|ent|caso|test)-(\d+)$/);if(old){const M='#m'+old[2]+' ',f={lec:null,ent:[...document.querySelectorAll(M+'.lec')].find(l=>/^Entregable/.test((l.querySelector('h2')||{}).textContent||'')),caso:(document.querySelector(M+'.case')||{}).parentNode,test:(document.querySelector(M+'.quiz')||{}).parentNode}[old[1]];h=f?f.id:'m'+old[2]}
+ let t=$(h),v=t&&(t.classList.contains('view')?t:t.closest('.view'));if(!v){v=$('plan');t=v}
+ const mod=v.classList.contains('mod');let lec=null;
+ if(mod){lec=t===v?$(v.id+'-0'):t.closest('.lec');$$('.lec',v).forEach(x=>x.classList.toggle('on',x===lec))}
+ views.forEach(x=>x.classList.toggle('on',x===v));cur=mod&&!lec.id.endsWith('-0')?lec.id:v.id;
+ document.body.classList.toggle('is-home',v.id==='plan');
+ $$('#nav a').forEach(a=>{const c=a.getAttribute('href')==='#'+(h==='glosario'?h:cur);a.classList.toggle('cur',c);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ $('tnow').textContent=v.id==='plan'?'':mod?`Módulo ${v.id.slice(1)}${lec.id.endsWith('-0')?'':' · '+name(cur)}`:name(v.id);
+ if(mod)open(v.id.slice(1),true);
  closeMenu(false);
- if(t===v)window.scrollTo(0,0);else t.scrollIntoView&&t.scrollIntoView({block:'start'});
- const hd=v.querySelector('h1,h2');if(hd&&!first){hd.setAttribute('tabindex','-1');hd.focus&&hd.focus({preventScroll:t!==v})}first=false;
- const c=document.querySelector('#nav a.cur');c&&c.scrollIntoView&&c.scrollIntoView({block:'nearest'});refresh()}
+ if(t===v||t===lec)window.scrollTo(0,0);else t.scrollIntoView&&t.scrollIntoView({block:'start'});
+ const hd=(lec||v).querySelector('h1,h2');if(hd&&!first){hd.setAttribute('tabindex','-1');hd.focus&&hd.focus({preventScroll:true})}first=false;
+ const c=document.querySelector('#nav a.cur'),sd=$('side');if(c&&sd&&c.getBoundingClientRect){const r=c.getBoundingClientRect(),q=sd.getBoundingClientRect();if(r.top<q.top+40||r.bottom>q.bottom-40)sd.scrollTop+=r.top-q.top-q.height/3}
+ refresh()}
 const mb=$('menu');
 function closeMenu(f){if(!document.body.classList.contains('menu'))return;document.body.classList.remove('menu');mb.setAttribute('aria-expanded','false');f&&mb.focus()}
-mb.addEventListener('click',()=>{const o=document.body.classList.toggle('menu');mb.setAttribute('aria-expanded',o);if(o){const a=document.querySelector('#nav a.cur')||document.querySelector('#nav a');a&&a.focus()}});
+mb.addEventListener('click',()=>{const o=document.body.classList.toggle('menu');mb.setAttribute('aria-expanded',o);if(o)$('q').focus()});
 document.addEventListener('click',e=>{if(document.body.classList.contains('menu')&&!e.target.closest('#side,#menu'))closeMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu(true)});
-$('skip').addEventListener('click',e=>{e.preventDefault();const v=document.querySelector('.view.on'),hd=v&&v.querySelector('h1,h2');if(hd){hd.setAttribute('tabindex','-1');hd.focus()}});
-
-/* copia de seguridad del progreso */
-const KS=['etaCurso1','etaVisitas','etaTema'],msg=t=>{$('eta-msg').textContent=t};
+$('skip').addEventListener('click',e=>{e.preventDefault();const v=document.querySelector('.lec.on')||document.querySelector('.view.on'),hd=v&&v.querySelector('h1,h2');if(hd){hd.setAttribute('tabindex','-1');hd.focus()}});
+/* buscador */
+const nrm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let idx=null;
+$('q').addEventListener('input',()=>{const q=nrm($('q').value.trim()),u=$('qr');u.textContent='';if(q.length<2){u.hidden=true;return}
+ idx=idx||order.filter(i=>i!=='plan'&&!/^m\d+$/.test(i)).map(i=>{const e=$(i);return{i,t:name(i),x:nrm(e.textContent)}});
+ const r=idx.map(o=>({o,s:(nrm(o.t).includes(q)?100:0)+Math.min(o.x.split(q).length-1,50)})).filter(r=>r.s).sort((a,b)=>b.s-a.s).slice(0,8);
+ u.hidden=false;if(!r.length){const l=document.createElement('li');l.textContent='Sin resultados';l.style.padding='8px 10px';u.append(l);return}
+ r.forEach(({o})=>{const l=document.createElement('li'),a=document.createElement('a'),s=document.createElement('small');a.href='#'+o.i;a.textContent=o.t;const m=o.i.match(/^m(\d+)-/);s.textContent=m?'Módulo '+m[1]:'Práctica y recursos';a.append(s);a.addEventListener('click',()=>{u.hidden=true;$('q').value=''});l.append(a);u.append(l)})});
+/* copia de seguridad */
+const KS=['etaCurso1','etaLecciones','etaVisitas','etaTema'],msg=t=>{$('eta-msg').textContent=t};
 let dl=null;if(window.claude&&claude.use)claude.use('downloads').then(x=>{dl=x}).catch(()=>{});
 $('eta-exp').addEventListener('click',async()=>{const d={curso:'ETA',fecha:new Date().toISOString()};KS.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
  const fn='curso-eta-progreso-'+new Date().toISOString().slice(0,10)+'.json',txt=JSON.stringify(d,null,2);
@@ -67,16 +85,12 @@ $('eta-file').addEventListener('change',async e=>{const f=e.target.files&&e.targ
 let rs=0;$('eta-rst').addEventListener('click',()=>{if(!rs){rs=1;$('eta-rst').textContent='Pulsa otra vez para borrar';msg('Se borrará todo el progreso de este navegador. Exporta antes una copia si la quieres.');setTimeout(()=>{rs=0;$('eta-rst').textContent='Reiniciar'},5000);return}
  KS.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.hash='';location.reload()});
 /* contador de palabras */
-document.querySelectorAll('.case textarea').forEach(ta=>{const min=+(ta.getAttribute('data-min')||0),wc=document.createElement('div');wc.className='wc';
+$$('.case textarea').forEach(ta=>{const min=+(ta.getAttribute('data-min')||0),wc=document.createElement('div');wc.className='wc';
  const u=()=>{const n=ta.value.trim().split(/\s+/).filter(Boolean).length;wc.textContent=n+' palabra'+(n===1?'':'s')+(min?' · mínimo '+min:'');wc.classList.toggle('y',!!min&&n>=min)};ta.addEventListener('input',u);ta.after(wc);u()});
-/* tipos de bloque, cifras y notas */
-document.querySelectorAll('.box').forEach(b=>{const h=(b.querySelector('h4')||{}).textContent||'';
- if(/^Ejercicio/.test(h))b.classList.add('b-ex');else if(/^Ejemplo/.test(h))b.classList.add('b-ej');else if(/^(Modelo descargable|Caso|La empresa)/.test(h))b.classList.add('b-real');else if(/^Fórmula/.test(h))b.classList.add('b-fx')});
-const NUM=/^[−\-+(≈]?\s*[\d.,]+\s*(%|€|M€|k€|x|h|días|años|meses)?\)?$/;
-document.querySelectorAll('.wrap table:not(.no-num) td').forEach(td=>{const t=td.textContent.replace(/\u00a0/g,' ').trim();if(td.cellIndex>0&&NUM.test(t)){td.classList.add('num');if(/^[−\-(]/.test(t))td.classList.add('neg')}});
-document.querySelectorAll('.wrap table tr').forEach(tr=>{const f=(tr.cells[0]||{}).textContent||'';if(/^(Total|=)/.test(f.trim()))tr.classList.add('tot')});
-if(window.NOTAS)document.querySelectorAll('.mod').forEach(v=>{const t=(NOTAS[v.id.slice(1)]||'').trim();if(!t)return;const d=document.createElement('aside');d.className='voz';d.innerHTML='<b>Por qué importa</b><p></p>';d.querySelector('p').textContent=t;v.querySelector('.sub').after(d)});
+document.addEventListener('click',e=>{if(e.target.closest('.case button,.quiz button'))setTimeout(refresh,0)});
+document.addEventListener('change',e=>{if(/^ph\d+$/.test(e.target.id))refresh()});
 addEventListener('hashchange',show);
-new MutationObserver(refresh).observe($('nav'),{subtree:true,attributes:true,attributeFilter:['class']});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 show();
+addEventListener('load',()=>{const l=document.querySelector('.lec.on')||document.querySelector('.view.on');if(l&&(location.hash===''||location.hash==='#'+cur))setTimeout(()=>window.scrollTo(0,0),0)});
 }

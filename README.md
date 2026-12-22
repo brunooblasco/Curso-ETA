@@ -5,10 +5,10 @@ Curso en español sobre Entrepreneurship Through Acquisition (ETA) y search fund
 **Ábrelo aquí:** https://brunooblasco.github.io/Curso-ETA/
 
 ## Qué incluye
-- 22 módulos en cinco bloques: finanzas, ETA y búsqueda, la compra, dirigir, y holding y España.
+- 22 módulos en cinco bloques, divididos en 104 lecciones cortas, con mapa mental por módulo y 91 gráficos y diagramas.
 - Casos evaluados, tests y entregables con rúbrica en cada módulo.
 - Data room ficticio, once simulaciones de crisis, una simulación de tu primer año como CEO y un proyecto integrador.
-- Examen final, registro personal de progreso y una guía para que un profesional te evalúe.
+- Examen final, diploma de finalización y una guía para que un profesional te evalúe.
 - Modelos de Excel en `modelos/`: LBO de tres estados, valoración y holding consolidado.
 - Un caso real español, glosario inglés-español y plantillas.
 
@@ -16,7 +16,7 @@ Curso en español sobre Entrepreneurship Through Acquisition (ETA) y search fund
 El texto son unas 45.000 palabras, unas 5 horas de lectura. El resto es trabajo práctico: ejercicios, casos, entregables, prácticas y proyecto, unas 290 horas estimadas en total.
 
 ## Lo que no es
-No emite certificados ni títulos, y no sustituye a la experiencia ni al asesoramiento profesional en una operación real.
+El diploma es propio del curso, no un título oficial. El curso no sustituye a la experiencia ni al asesoramiento profesional en una operación real.
 
 ## Cómo está hecho
 Lo he preparado con ayuda de IA (Claude) a partir de libros, estudios de Stanford e IESE, normativa española y recursos públicos citados en cada módulo. Si encuentras un error, abre un issue.
@@ -24,8 +24,8 @@ Lo he preparado con ayuda de IA (Claude) a partir de libros, estudios de Stanfor
 ## Estructura
 - `index.html`: contenido del curso.
 - `css/curso.css`: estilos.
-- `js/curso.js`: tests, casos, examen y registro de progreso.
-- `js/interfaz.js`: navegación, panel de inicio, tema y copia de seguridad del progreso.
+- `js/curso.js`: tests, casos, examen y diploma.
+- `js/interfaz.js`: navegación por lecciones, buscador, progreso, tema y copia de seguridad.
 
 El progreso se guarda en el navegador. Desde el índice puedes exportarlo e importarlo para cambiar de dispositivo. Para usarlo sin conexión, descarga el repositorio completo (Code → Download ZIP) y abre `index.html`.
 
