@@ -7,7 +7,7 @@ const S=()=>{const s=load('etaCurso1',{});return{quiz:s.quiz||{},cases:s.cases||
 const okM=m=>{const a=document.querySelector(`#nav .mr a[href="#m${m}"]`);return!!a&&a.classList.contains('ok')};
 const views=$$('.view'),lecs=$$('.mod .lec').map(l=>l.id);
 /* orden de lectura: portada, módulos y lecciones, prácticas */
-const order=['plan'];for(let m=1;m<=36;m++){order.push('m'+m,...lecs.filter(i=>i.startsWith('m'+m+'-')&&!i.endsWith('-0')))}
+const order=['plan'];for(let m=1;m<=40;m++){order.push('m'+m,...lecs.filter(i=>i.startsWith('m'+m+'-')&&!i.endsWith('-0')))}
 order.push('dataroom','crisis','ceo','comite','proyecto','examen','competencias','plantillas','fuentes','sobre');
 const name=id=>{const l=/^m\d+$/.test(id)?$(id+'-0'):$(id),h=l&&l.querySelector('h1,h2');return h?h.textContent.replace(/^Módulo \d+/,''):id};
 /* tema */
@@ -28,11 +28,11 @@ let cur='plan';
 function refresh(){sync();const s=S();
  $$('#nav li a,.toc a').forEach(a=>a.classList.toggle('dn',!!done[a.getAttribute('href').slice(1)]));
  const n=real.filter(i=>done[i]).length,p=Math.round(n/real.length*100);$('tpct').textContent=p+' % completado';$('tbar').style.width=p+'%';
- let pass=0;for(let m=1;m<=36;m++){const ok=okM(m),mine=real.filter(i=>i.startsWith('m'+m+'-')),d=mine.filter(i=>done[i]).length,q=s.quiz[m]||0,c=s.cases[m];if(ok)pass++;
+ let pass=0;for(let m=1;m<=40;m++){const ok=okM(m),mine=real.filter(i=>i.startsWith('m'+m+'-')),d=mine.filter(i=>done[i]).length,q=s.quiz[m]||0,c=s.cases[m];if(ok)pass++;
   $('ms'+m).innerHTML=`<span class="${ok?'y':''}">${ok?'Aprobado':d?'En curso':'Sin empezar'}</span><span>${d} de ${mine.length} partes hechas</span><span class="${c?'y':''}">Caso ${c?'resuelto':'pendiente'}</span><span class="${q>=5?'y':''}">Test ${q?q+'/6':'pendiente'}</span>`;
   const nx=mine.find(i=>!done[i]),g=$('mgo'+m);g.href='#'+(nx||mine[0]);g.textContent=!d?'Empezar módulo':nx?'Continuar módulo':'Repasar módulo'}
  const ph=s.ph.filter(Boolean).length,dr=!!s.cases.dr,cr=!!s.cases.cr,ceo=!!s.cases.ceo,co=!!s.cases.co,row=(i,t,d,x)=>`<a href="#${i}" class="${d?'done':''}"><b>${t}</b><small>${d?'Completado':x}</small></a>`;
- $('itin').innerHTML=row('dataroom','Data room: encuentra los problemas de una empresa',dr,'6 h')+row('crisis','Once simulaciones de crisis',cr,'4 h')+row('ceo','Tu primer año como CEO',ceo,'20 h')+row('comite','Comité de dirección: ocho asuntos que cruzan funciones',co,'8 h')+row('proyecto','Proyecto integrador',ph===10,ph+'/10 fases · 40 h')+row('examen','Examen final y diploma',!!s.exam,pass===36&&dr&&cr&&ceo&&co?'Disponible':'Se abre al aprobar los módulos y las prácticas');
+ $('itin').innerHTML=row('dataroom','Data room: encuentra los problemas de una empresa',dr,'6 h')+row('crisis','Once simulaciones de crisis',cr,'4 h')+row('ceo','Tu primer año como CEO',ceo,'20 h')+row('comite','Comité de dirección: ocho asuntos que cruzan funciones',co,'8 h')+row('proyecto','Proyecto integrador',ph===10,ph+'/10 fases · 40 h')+row('examen','Examen final y diploma',!!s.exam,pass===40&&dr&&cr&&ceo&&co?'Disponible':'Se abre al aprobar los módulos y las prácticas');
  const nx=real.find(i=>!done[i]),go=$('rgo');
  if(nx){const m=nx.match(/\d+/)[0];$('rtitle').textContent=n?'Continúa donde lo dejaste':'Empieza por el módulo 1';$('rsub').textContent=`Módulo ${m} · ${name(nx)}`;go.href='#'+nx;go.textContent=n?'Continuar':'Empezar'}
  else{const t=!dr?'dataroom':!cr?'crisis':!ceo?'ceo':!co?'comite':'examen';$('rtitle').textContent='Has completado las lecciones';$('rsub').textContent='Siguiente: '+name(t);go.href='#'+t;go.textContent='Continuar'}

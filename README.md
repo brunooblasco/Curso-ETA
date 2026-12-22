@@ -5,8 +5,9 @@ Curso en español sobre Entrepreneurship Through Acquisition (ETA) y search fund
 **Ábrelo aquí:** https://brunooblasco.github.io/Curso-ETA/
 
 ## Qué incluye
-- 36 módulos en seis bloques, divididos en 188 lecciones cortas, con mapa mental por módulo y 151 gráficos y diagramas.
+- 40 módulos en siete bloques, divididos en 212 lecciones cortas, con mapa mental por módulo y 166 gráficos y diagramas.
 - Un bloque de dirección completo (estrategia, marketing, captación, ventas, precios, clientes, operaciones, personas, costes, datos, derecho, reestructuración, expansión y oficio de CEO). Cada módulo termina con una lección «con ojos de comprador».
+- Un bloque de finanzas y fiscalidad: IVA y retenciones, Sociedades e inspección, contabilidad avanzada y consolidación, tesorería y control interno.
 - Casos evaluados, tests y entregables con rúbrica en cada módulo.
 - Data room ficticio, once simulaciones de crisis, una simulación de tu primer año como CEO, un comité de dirección con ocho asuntos y un proyecto integrador.
 - Examen final, diploma de finalización y una guía para que un profesional te evalúe.
@@ -14,7 +15,7 @@ Curso en español sobre Entrepreneurship Through Acquisition (ETA) y search fund
 - Un caso real español, glosario inglés-español y plantillas.
 
 ## Tiempo
-El texto son unas 80.000 palabras, unas 7 horas de lectura. El resto es trabajo práctico: ejercicios, casos, entregables, prácticas y proyecto, unas 438 horas estimadas en total.
+El texto son unas 90.000 palabras, unas 8 horas de lectura. El resto es trabajo práctico: ejercicios, casos, entregables, prácticas y proyecto, unas 478 horas estimadas en total.
 
 ## Lo que no es
 El diploma es propio del curso, no un título oficial. El curso no sustituye a la experiencia ni al asesoramiento profesional en una operación real.
