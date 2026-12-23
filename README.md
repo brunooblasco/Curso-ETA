@@ -6,6 +6,7 @@ Curso en español sobre Entrepreneurship Through Acquisition (ETA) y search fund
 
 ## Qué incluye
 - 40 módulos en siete bloques, divididos en 232 lecciones cortas, con mapa mental por módulo y 185 gráficos y diagramas.
+- Repaso espaciado: las preguntas de los tests aprobados vuelven a los 3, 7, 21, 60 y 120 días. 77 de las 240 preguntas son de cálculo.
 - Un bloque de dirección completo (estrategia, marketing, captación, ventas, precios, clientes, operaciones, personas, costes, datos, derecho, reestructuración, expansión y oficio de CEO). Cada módulo termina con una lección «con ojos de comprador».
 - Un bloque de finanzas y fiscalidad: IVA y retenciones, Sociedades e inspección, contabilidad avanzada y consolidación, tesorería y control interno.
 - Casos evaluados, tests y entregables con rúbrica en cada módulo.

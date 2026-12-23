@@ -74,7 +74,7 @@ $('q').addEventListener('input',()=>{const q=nrm($('q').value.trim()),u=$('qr');
  u.hidden=false;if(!r.length){const l=document.createElement('li');l.textContent='Sin resultados';l.style.padding='8px 10px';u.append(l);return}
  r.forEach(({o})=>{const l=document.createElement('li'),a=document.createElement('a'),s=document.createElement('small');a.href='#'+o.i;a.textContent=o.t;const m=o.i.match(/^m(\d+)-/);s.textContent=m?'Módulo '+m[1]:'Práctica y recursos';a.append(s);a.addEventListener('click',()=>{u.hidden=true;$('q').value=''});l.append(a);u.append(l)})});
 /* copia de seguridad */
-const KS=['etaCurso1','etaLecciones','etaVisitas','etaTema'],msg=t=>{$('eta-msg').textContent=t};
+const KS=['etaCurso1','etaLecciones','etaRepaso','etaVisitas','etaTema'],msg=t=>{$('eta-msg').textContent=t};
 let dl=null;if(window.claude&&claude.use)claude.use('downloads').then(x=>{dl=x}).catch(()=>{});
 $('eta-exp').addEventListener('click',async()=>{const d={curso:'ETA',fecha:new Date().toISOString()};KS.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
  const fn='curso-eta-progreso-'+new Date().toISOString().slice(0,10)+'.json',txt=JSON.stringify(d,null,2);
